@@ -1,0 +1,27 @@
+name: Welcome Contributors
+
+on:
+  pull_request_target:
+    types: [opened]
+  issues:
+    types: [opened]
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/first-interaction@v1
+      with:
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
+        issue-message: |
+          🎉 Welcome to Project-Based Learning!
+          
+          Thank you for opening your first issue. We appreciate your contribution to making this the best learning resource on the internet.
+          
+          A maintainer will review your issue soon. In the meantime, feel free to browse our [CONTRIBUTING.md](../CONTRIBUTING.md) for guidelines.
+        pr-message: |
+          🚀 Welcome to Project-Based Learning!
+          
+          Thank you for your first pull request. You're helping learners around the world build amazing things.
+          
+          Our maintainers will review your PR soon. Please make sure you've checked our [CONTRIBUTING.md](../CONTRIBUTING.md) guidelines.

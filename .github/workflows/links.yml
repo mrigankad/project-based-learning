@@ -1,0 +1,32 @@
+name: Check Links
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    # Run every Sunday at 00:00 UTC
+    - cron: '0 0 * * 0'
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Check links in README.md
+      uses: lycheeverse/lychee-action@v1
+      with:
+        args: --timeout 60 --max-concurrency 8 --accept 200,204,429 README.md
+        fail: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    
+    - name: Create issue for broken links
+      if: failure()
+      uses: peter-evans/create-issue-from-file@v4
+      with:
+        title: '🔗 Broken Links Detected'
+        content-filepath: ./lychee/out.md
+        labels: bug, automated
