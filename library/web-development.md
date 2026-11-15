@@ -10,7 +10,7 @@
 | 🟢 | [Build a Calculator with React](https://www.freecodecamp.org/news/how-to-build-an-html-calculator-app-from-scratch-using-javascript-4454b8714b98/) | State management, event handling | React, CSS |
 | 🟡 | [Build an E-commerce Product Page](https://www.frontendmentor.io/challenges) | API integration, cart state, routing | React, Tailwind |
 | 🟡 | [Build a Real-time Collaborative Whiteboard](https://liveblocks.io/) | CRDTs, WebSockets, canvas drawing | React, Liveblocks, Canvas API |
-| 🔴 | [Build a Design System from Scratch](https://storybook.js.org/tutorials/design-systems-for-developers/) | Component libraries, a11y, theming | React, Storybook, TypeScript |
+| 🔴 | [Build a Design System from Scratch](https://github.com/chromaui/learnstorybook-design-system) | Component libraries, a11y, theming | React, Storybook, TypeScript |
 | 🔴 | [Build a WebAssembly Image Editor](https://developer.mozilla.org/en-US/docs/WebAssembly) | WASM, memory buffers, performance | Rust/C++, WASM, Canvas |
 
 ### Backend
@@ -30,11 +30,11 @@
 | 🟡 | [Build a SaaS App with Next.js 14](https://nextjs.org/learn) | App Router, Server Actions, auth | Next.js, Prisma, Stripe |
 | 🟡 | [Build a Notion Clone](https://www.youtube.com/watch?v=0OaDyjB1Ib0) | Block-based editors, real-time collab | Next.js, Socket.io, PostgreSQL |
 | 🔴 | [Build a Figma-like Design Tool](https://github.com/excalidraw/excalidraw) | Canvas rendering, CRDTs, export | React, TypeScript, Yjs |
-| 🔴 | [Build a Video Conferencing App](https://webrtc.org/getting-started/) | WebRTC, SFU architecture, signaling | Node.js, WebRTC, Socket.io |
+| 🔴 | [Build a Video Conferencing App](https://webrtc.org/getting-started/overview) | WebRTC, SFU architecture, signaling | Node.js, WebRTC, Socket.io |
 
 ### JAMstack & Static Sites
 
 | Difficulty | Project | What You'll Learn | Stack |
 |------------|---------|-------------------|-------|
 | 🟢 | [Build a Blog with Astro](https://docs.astro.build/en/tutorial/0-introduction/) | Islands architecture, MDX, RSS | Astro, Markdown |
-| 🟡 | [Build an E-commerce Site with Shopify Hydrogen](https://shopify.dev/docs/custom-storefronts/hydrogen/getting-started) | GraphQL, caching, SSR | Remix, Hydrogen |
+| 🟡 | [Build an E-commerce Site with Shopify Hydrogen](https://shopify.dev/docs/storefronts/hydrogen/getting-started) | GraphQL, caching, SSR | Remix, Hydrogen |

@@ -9,7 +9,7 @@
 | 🟢 | [Build Snake in the Terminal](https://robertheaton.com/2018/12/02/programming-project-5-snake/) | Game loops, collision, rendering | Python/C |
 | 🟢 | [Build a Platformer in Godot](https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html) | Physics, animations, tilemaps | GDScript, Godot |
 | 🟡 | [Build a Roguelike in Rust](https://bfnightly.bracketproductions.com/chapter_0.html) | ECS, FOV, procedural dungeons | Rust, bracket-lib |
-| 🟡 | [Create a Tower Defense in Unity](https://learn.unity.com/project/tower-defense-template) | Pathfinding, object pooling, waves | C#, Unity |
+| 🟡 | [Create a Tower Defense in Unity](https://github.com/Brackeys/Tower-Defense-Tutorial) | Pathfinding, object pooling, waves | C#, Unity |
 
 ### 3D Games
 
@@ -17,7 +17,7 @@
 |------------|---------|-------------------|-------|
 | 🟡 | [Build a Minecraft-like Voxel Engine](https://www.youtube.com/playlist?list=PLMZ_9w2XRxiZq1vfw1lrpCMRDufe2MKV_) | Chunk generation, meshes, culling | C++, OpenGL |
 | 🔴 | [Build a Simple Raytracer](https://github.com/ssloy/tinyraytracer/wiki) | Ray-sphere intersection, shading | C++ |
-| 🔴 | [Create a Multiplayer FPS Server](https://docs.unrealengine.com/5.0/en-US/networking-overview-for-unreal-engine/) | Replication, hit detection, lag comp | C++, Unreal Engine |
+| 🔴 | [Create a Multiplayer FPS Server](https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine/?application_version=5.0) | Replication, hit detection, lag comp | C++, Unreal Engine |
 
 ### Game Engines & Tools
 

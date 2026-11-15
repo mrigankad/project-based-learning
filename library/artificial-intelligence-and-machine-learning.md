@@ -12,16 +12,16 @@ Build intelligent systems, from classical ML to cutting-edge LLMs and AI agents.
 | 🟡 | [Fine-tune LLaMA with LoRA on Custom Data](https://github.com/tloen/alpaca-lora) | PEFT, quantization, instruction tuning | Python, PyTorch, Hugging Face, PEFT |
 | 🟡 | [Build an AI Agent with ReAct Pattern](https://langchain-ai.github.io/langgraph/tutorials/introduction/) | Tool use, reasoning, memory | Python, LangGraph, OpenAI API |
 | 🔴 | [Build a Local AI Agent with MCP (Model Context Protocol)](https://github.com/modelcontextprotocol/python-sdk) | MCP servers, tool integration, local LLMs | Python, MCP SDK, Claude API, Ollama |
-| 🔴 | [Create a Multi-Agent Orchestration System](https://github.com/joaomdmoura/crewAI) | Agent collaboration, task delegation, planning | Python, CrewAI, LangChain |
-| 🔴 | [Build an AI Code Review Bot](https://github.com/princeton-nlp/SWE-agent) | Code understanding, patch generation, SWE-bench | Python, OpenAI, GitHub API |
+| 🔴 | [Create a Multi-Agent Orchestration System](https://github.com/crewAIInc/crewAI) | Agent collaboration, task delegation, planning | Python, CrewAI, LangChain |
+| 🔴 | [Build an AI Code Review Bot](https://github.com/SWE-agent/SWE-agent) | Code understanding, patch generation, SWE-bench | Python, OpenAI, GitHub API |
 
 ### Computer Vision
 
 | Difficulty | Project | What You'll Learn | Stack |
 |------------|---------|-------------------|-------|
-| 🟢 | [Build a Face Detection Pipeline](https://www.pyimagesearch.com/2018/02/26/face-detection-with-opencv-and-deep-learning/) | Haar cascades, DNN face detector | Python, OpenCV |
-| 🟡 | [Real-time Object Detection with YOLOv8](https://docs.ultralytics.com/modes/train/) | Anchors, NMS, COCO dataset | Python, PyTorch, Ultralytics |
-| 🟡 | [Build a Facial Recognition Attendance System](https://www.pyimagesearch.com/2018/06/18/face-recognition-with-opencv-python-and-deep-learning/) | Face embeddings, cosine similarity | Python, face_recognition, OpenCV |
+| 🟢 | [Build a Face Detection Pipeline](https://pyimagesearch.com/2018/02/26/face-detection-with-opencv-and-deep-learning/) | Haar cascades, DNN face detector | Python, OpenCV |
+| 🟡 | [Real-time Object Detection with YOLOv8](https://docs.ultralytics.com/modes/train) | Anchors, NMS, COCO dataset | Python, PyTorch, Ultralytics |
+| 🟡 | [Build a Facial Recognition Attendance System](https://pyimagesearch.com/2018/06/18/face-recognition-with-opencv-python-and-deep-learning/) | Face embeddings, cosine similarity | Python, face_recognition, OpenCV |
 | 🔴 | [Train a Diffusion Model from Scratch](https://github.com/cloneofsimo/minDiffusion) | DDPM, U-Net, noise scheduling | Python, PyTorch, CUDA |
 | 🔴 | [Build a Segment Anything (SAM) Fine-tune](https://github.com/facebookresearch/segment-anything) | Promptable segmentation, ViT | Python, PyTorch, SAM |
 
@@ -39,8 +39,7 @@ Build intelligent systems, from classical ML to cutting-edge LLMs and AI agents.
 
 | Difficulty | Project | What You'll Learn | Stack |
 |------------|---------|-------------------|-------|
-| 🟡 | [Train an Agent to Play CartPole](https://gymnasium.farama.org/tutorials/training_agents/blackjack_tutorial/) | Q-learning, policy gradients | Python, Gymnasium, PyTorch |
-| 🟡 | [Build a Chess AI with Alpha-Beta + NN](https://github.com/erikgrinaker/readable/tree/master/deep-learning-chess) | MCTS, value networks, self-play | Python, PyTorch, python-chess |
+| 🟡 | [Train an Agent to Play CartPole](https://docs.pytorch.org/tutorials/intermediate/reinforcement_q_learning.html) | Q-learning, policy gradients | Python, Gymnasium, PyTorch |
 | 🔴 | [Train an RL Agent for Robotics (MuJoCo)](https://gymnasium.farama.org/environments/mujoco/) | Actor-critic, PPO, sim-to-real | Python, Gymnasium, Stable Baselines3 |
 
 ### MLOps & Model Serving

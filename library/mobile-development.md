@@ -7,7 +7,7 @@
 | Difficulty | Project | What You'll Learn | Stack |
 |------------|---------|-------------------|-------|
 | 🟢 | [Build a Habit Tracker](https://developer.apple.com/tutorials/app-dev-training/) | SwiftUI, Core Data, Widgets | Swift, SwiftUI |
-| 🟡 | [Build a Chat App with Firebase](https://firebase.google.com/codelabs/firebase-ios-swift-ui#0) | Cloud Firestore, auth, real-time | SwiftUI, Firebase |
+| 🟡 | [Build a Chat App with Firebase](https://firebase.google.com/codelabs/firebase-ios-swift) | Cloud Firestore, auth, real-time | SwiftUI, Firebase |
 | 🔴 | [Build a Music Streaming App](https://developer.apple.com/documentation/musickit/) | MusicKit, AVFoundation, background audio | Swift, Combine |
 
 ### Android (Kotlin / Jetpack Compose)
