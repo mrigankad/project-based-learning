@@ -14,6 +14,20 @@ Each brief is a self-contained project with a spec, milestones, testable accepta
 | 08 | [Offline-first notes app](08-offline-first-notes-app.md) | L4 | Mobile, frontend | 28 |
 | 09 | [Audit and harden an API](09-audit-and-harden-an-api.md) | L4 | Security | 22 |
 | 10 | [Capstone: AI workflow platform](10-capstone-ai-workflow-platform.md) | L5 | AI engineering, platform | 45 |
+| 11 | [MCP server for a real tool](11-mcp-server-for-a-real-tool.md) | L3 | AI engineering | 12 |
+| 12 | [RAG with evals and cost tracking](12-rag-with-evals-and-cost-tracking.md) | L4 | AI engineering, data and ML | 20 |
+| 13 | [UART command shell with host-tested drivers](13-uart-command-shell.md) | L2 | Embedded | 10 |
+| 14 | [Low-power sensor node with a measured power budget](14-low-power-sensor-node.md) | L4 | Embedded | 24 |
+| 15 | [Fail-safe firmware: watchdog, power loss and safe configuration](15-fail-safe-firmware.md) | L3 | Embedded | 16 |
+| 16 | [Pocket ledger mobile app](16-pocket-ledger-mobile-app.md) | L1 | Mobile, frontend | 8 |
+| 17 | [Mobile release pipeline: permissions, push and crash reporting](17-release-pipeline-mobile-app.md) | L3 | Mobile, DevOps | 18 |
+| 18 | [Capstone: field service app with real users](18-capstone-field-service-app.md) | L5 | Mobile, backend and platform | 45 |
+| 19 | [Containerise and deploy with infrastructure as code](19-containerise-and-deploy-with-iac.md) | L2 | DevOps and SRE | 12 |
+| 20 | [SLOs, load test and incident game day](20-slo-load-test-and-game-day.md) | L4 | DevOps and SRE | 24 |
+| 21 | [Secure login from scratch](21-secure-login-from-scratch.md) | L2 | Security, backend | 10 |
+| 22 | [Detection rules and log analysis](22-detection-rules-and-log-analysis.md) | L3 | Security, data | 15 |
+| 23 | [Accessible component library](23-accessible-component-library.md) | L3 | Frontend | 16 |
+| 24 | [Experiment analysis and drift monitoring](24-ab-test-analysis-and-monitoring.md) | L3 | Data and ML | 14 |
 
 Use [_TEMPLATE.md](_TEMPLATE.md) to write a new brief. Briefs should be original, concrete and finishable in the stated hours.
 

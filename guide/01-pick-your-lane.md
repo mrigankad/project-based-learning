@@ -39,7 +39,8 @@ Each card gives demand signals to look for, a core stack, and a 90-day sequence.
 **90 days.**
 - Days 1 to 14: [01 CLI expense tracker](../projects/01-cli-expense-tracker.md) (L1) to get the loop going.
 - Days 15 to 45: [03 REST API with auth](../projects/03-rest-api-with-auth.md) (L2), because AI products still need ordinary APIs.
-- Days 46 to 70: [05 Support agent with evals](../projects/05-support-agent-with-evals.md) (L3).
+- Days 46 to 58: [05 Support agent with evals](../projects/05-support-agent-with-evals.md) (L3).
+- Days 59 to 70: [11 MCP server for a real tool](../projects/11-mcp-server-for-a-real-tool.md) (L3). Swap in [12 RAG with evals and cost tracking](../projects/12-rag-with-evals-and-cost-tracking.md) (L4) if you want retrieval depth and have the hours.
 - Days 71 to 90: [10 Capstone: AI workflow platform](../projects/10-capstone-ai-workflow-platform.md) (L5, scoped to a first slice).
 
 ## Role card 2: Backend and platform engineer
@@ -67,7 +68,7 @@ Each card gives demand signals to look for, a core stack, and a 90-day sequence.
 **90 days.**
 - Days 1 to 14: [02 Portfolio and proof page](../projects/02-portfolio-proof-page.md) (L1).
 - Days 15 to 40: [03 REST API with auth](../projects/03-rest-api-with-auth.md) (L2), and build a client for it.
-- Days 41 to 70: [05 Support agent with evals](../projects/05-support-agent-with-evals.md) (L3), focusing on the chat UI and failure states.
+- Days 41 to 70: [23 Accessible component library](../projects/23-accessible-component-library.md) (L3).
 - Days 71 to 90: [08 Offline-first notes app](../projects/08-offline-first-notes-app.md) (L4) as a web or mobile build.
 
 ## Role card 4: Data and ML engineer
@@ -81,7 +82,7 @@ Each card gives demand signals to look for, a core stack, and a 90-day sequence.
 **90 days.**
 - Days 1 to 14: [01 CLI expense tracker](../projects/01-cli-expense-tracker.md) (L1), focusing on clean data handling.
 - Days 15 to 45: [04 Data pipeline and honest report](../projects/04-data-pipeline-and-honest-report.md) (L2).
-- Days 46 to 70: [05 Support agent with evals](../projects/05-support-agent-with-evals.md) (L3), for the evaluation craft.
+- Days 46 to 70: [24 Experiment analysis and drift monitoring](../projects/24-ab-test-analysis-and-monitoring.md) (L3), for measurement craft. [05 Support agent with evals](../projects/05-support-agent-with-evals.md) is the alternative if you lean toward LLM evaluation.
 - Days 71 to 90: [10 Capstone](../projects/10-capstone-ai-workflow-platform.md) (L5), the batch scoring and monitoring slice.
 
 ## Role card 5: DevOps and SRE
@@ -94,9 +95,10 @@ Each card gives demand signals to look for, a core stack, and a 90-day sequence.
 
 **90 days.**
 - Days 1 to 14: [01 CLI expense tracker](../projects/01-cli-expense-tracker.md) (L1), as a deployable target.
-- Days 15 to 45: [03 REST API with auth](../projects/03-rest-api-with-auth.md) (L2), then containerise it.
+- Days 15 to 30: [03 REST API with auth](../projects/03-rest-api-with-auth.md) (L2).
+- Days 31 to 45: [19 Containerise and deploy with infrastructure as code](../projects/19-containerise-and-deploy-with-iac.md) (L2).
 - Days 46 to 75: [06 CI/CD and observability pipeline](../projects/06-ci-cd-and-observability.md) (L3).
-- Days 76 to 90: [09 Audit and harden](../projects/09-audit-and-harden-an-api.md) (L4), covering the infrastructure findings.
+- Days 76 to 90: [09 Audit and harden](../projects/09-audit-and-harden-an-api.md) (L4), covering the infrastructure findings. After day 90, [20 SLOs, load test and incident game day](../projects/20-slo-load-test-and-game-day.md) (L4) is the next rung.
 
 ## Role card 6: Security engineer
 
@@ -107,8 +109,8 @@ Each card gives demand signals to look for, a core stack, and a 90-day sequence.
 **Core stack.** One backend language, HTTP fundamentals, OWASP guidance, a dependency scanner, a proxy tool, basic cloud IAM.
 
 **90 days.**
-- Days 1 to 30: [03 REST API with auth](../projects/03-rest-api-with-auth.md) (L2). You cannot attack what you have never built.
-- Days 31 to 60: [06 CI/CD and observability pipeline](../projects/06-ci-cd-and-observability.md) (L3), adding scanning gates.
+- Days 1 to 30: [21 Secure login from scratch](../projects/21-secure-login-from-scratch.md) (L2). You cannot attack what you have never built. [03 REST API with auth](../projects/03-rest-api-with-auth.md) is the prerequisite for the final step.
+- Days 31 to 60: [22 Detection rules and log analysis](../projects/22-detection-rules-and-log-analysis.md) (L3). Add scanning gates from [06 CI/CD and observability pipeline](../projects/06-ci-cd-and-observability.md) if you have spare days.
 - Days 61 to 90: [09 Audit and harden](../projects/09-audit-and-harden-an-api.md) (L4).
 
 ## Role card 7: Mobile engineer
@@ -120,9 +122,10 @@ Each card gives demand signals to look for, a core stack, and a 90-day sequence.
 **Core stack.** Swift/SwiftUI, Kotlin/Compose, or React Native/Flutter; a local database; a crash reporter; a beta distribution tool.
 
 **90 days.**
-- Days 1 to 14: [02 Portfolio and proof page](../projects/02-portfolio-proof-page.md) (L1), for web basics and deployment.
+- Days 1 to 14: [16 Pocket ledger mobile app](../projects/16-pocket-ledger-mobile-app.md) (L1), to get a mobile toolchain and a first build working.
 - Days 15 to 40: [03 REST API with auth](../projects/03-rest-api-with-auth.md) (L2), which your app will sync with.
-- Days 41 to 90: [08 Offline-first notes app](../projects/08-offline-first-notes-app.md) (L4).
+- Days 41 to 60: [17 Mobile release pipeline](../projects/17-release-pipeline-mobile-app.md) (L3).
+- Days 61 to 90: [08 Offline-first notes app](../projects/08-offline-first-notes-app.md) (L4). After day 90, [18 Capstone: field service app](../projects/18-capstone-field-service-app.md) (L5) is the next rung.
 
 ## Role card 8: Embedded engineer
 
@@ -134,10 +137,11 @@ Each card gives demand signals to look for, a core stack, and a 90-day sequence.
 
 **90 days.**
 - Days 1 to 14: [01 CLI expense tracker](../projects/01-cli-expense-tracker.md) (L1), in C or Rust, to build discipline with memory and tests.
-- Days 15 to 60: [07 Sensor logger firmware](../projects/07-sensor-logger-firmware.md) (L3).
-- Days 61 to 90: Extend project 07 with the stretch goals into an L4, and write the proof card with timing measurements.
+- Days 15 to 30: [13 UART command shell](../projects/13-uart-command-shell.md) (L2).
+- Days 31 to 60: [07 Sensor logger firmware](../projects/07-sensor-logger-firmware.md) (L3).
+- Days 61 to 90: [15 Fail-safe firmware](../projects/15-fail-safe-firmware.md) (L3), then [14 Low-power sensor node](../projects/14-low-power-sensor-node.md) (L4) as the next rung.
 
-> **Watch out:** The embedded lane has one brief in this repo today. Pad the 90 days with a second hardware project of your own and open a pull request to add it as a brief.
+> **Watch out:** Hardware takes longer than you plan. Order boards and sensors in week one, and keep a host-side test harness so a shipping delay never stops your progress.
 
 ---
 

@@ -67,6 +67,20 @@ These aren't links to someone else's tutorial. Each brief comes with a spec, mil
 | 08 | [Offline-first notes app](projects/08-offline-first-notes-app.md) | L4 | Mobile |
 | 09 | [Audit and harden an API](projects/09-audit-and-harden-an-api.md) | L4 | Security |
 | 10 | [Capstone: AI workflow platform](projects/10-capstone-ai-workflow-platform.md) | L5 | AI / Platform |
+| 11 | [MCP server for a real tool](projects/11-mcp-server-for-a-real-tool.md) | L3 | AI engineering |
+| 12 | [RAG with evals and cost tracking](projects/12-rag-with-evals-and-cost-tracking.md) | L4 | AI engineering |
+| 13 | [UART command shell](projects/13-uart-command-shell.md) | L2 | Embedded |
+| 14 | [Low-power sensor node](projects/14-low-power-sensor-node.md) | L4 | Embedded |
+| 15 | [Fail-safe firmware](projects/15-fail-safe-firmware.md) | L3 | Embedded |
+| 16 | [Pocket ledger mobile app](projects/16-pocket-ledger-mobile-app.md) | L1 | Mobile |
+| 17 | [Mobile release pipeline](projects/17-release-pipeline-mobile-app.md) | L3 | Mobile / DevOps |
+| 18 | [Capstone: field service app](projects/18-capstone-field-service-app.md) | L5 | Mobile / Platform |
+| 19 | [Containerise and deploy with IaC](projects/19-containerise-and-deploy-with-iac.md) | L2 | DevOps / SRE |
+| 20 | [SLOs, load test and game day](projects/20-slo-load-test-and-game-day.md) | L4 | DevOps / SRE |
+| 21 | [Secure login from scratch](projects/21-secure-login-from-scratch.md) | L2 | Security |
+| 22 | [Detection rules and log analysis](projects/22-detection-rules-and-log-analysis.md) | L3 | Security |
+| 23 | [Accessible component library](projects/23-accessible-component-library.md) | L3 | Frontend |
+| 24 | [Experiment analysis and drift monitoring](projects/24-ab-test-analysis-and-monitoring.md) | L3 | Data / ML |
 
 Want to add one? Copy [the template](projects/_TEMPLATE.md).
 
