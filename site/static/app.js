@@ -1,4 +1,4 @@
-/* Proof of Work site: progress tracking, mobile menu, TOC scroll-spy, brief filters. Vanilla JS, no deps. */
+/* Proof of Work site: progress tracking, mobile menu, TOC scroll-spy, brief filters, brief checklists. Vanilla JS, no deps. */
 (function () {
   'use strict';
   var KEY = 'pow-progress-v1';
@@ -103,5 +103,45 @@
         apply();
       });
     });
+  }
+  /* Brief acceptance criteria: checked state is saved per brief in this browser only */
+  var crit = document.querySelector('.crit[data-brief]');
+  if (crit) {
+    var ckey = 'pow-brief-' + crit.getAttribute('data-brief');
+    var boxes = Array.prototype.slice.call(crit.querySelectorAll('input[data-crit]'));
+    var cload = function () {
+      try {
+        var v = JSON.parse(window.localStorage.getItem(ckey) || '[]');
+        return Array.isArray(v) ? v : [];
+      } catch (e) { return []; }
+    };
+    var csave = function () {
+      var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute('data-crit'); });
+      try { window.localStorage.setItem(ckey, JSON.stringify(on)); } catch (e) { /* storage blocked */ }
+    };
+    var cshow = function () {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      document.querySelectorAll('[data-crit-count]').forEach(function (el) { el.textContent = n + ' of ' + boxes.length; });
+      document.querySelectorAll('[data-crit-bar]').forEach(function (el) {
+        el.style.width = (n === 0 ? 2 : Math.round((n / boxes.length) * 100)) + '%';
+      });
+      document.querySelectorAll('[data-crit-all]').forEach(function (el) {
+        el.textContent = n === boxes.length ? 'Clear all' : 'Mark complete';
+      });
+    };
+    var saved = cload();
+    boxes.forEach(function (b) {
+      b.checked = saved.indexOf(b.getAttribute('data-crit')) !== -1;
+      b.addEventListener('change', function () { csave(); cshow(); });
+    });
+    document.querySelectorAll('[data-crit-all]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var all = boxes.every(function (b) { return b.checked; });
+        boxes.forEach(function (b) { b.checked = !all; });
+        csave();
+        cshow();
+      });
+    });
+    cshow();
   }
 })();

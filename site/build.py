@@ -26,7 +26,6 @@ GH = "https://github.com/" + REPO
 SITE_URL = os.environ.get("SITE_URL", "https://mrigankad.github.io/proof-of-work/").rstrip("/") + "/"
 SITE_BASE = "/" + os.environ.get("SITE_BASE", "/").strip("/") + "/"
 SITE_BASE = SITE_BASE.replace("//", "/")
-FULL = os.environ.get("POW_FULL") == "1"  # undesigned page templates stay off until their Paper designs exist
 SITE_NAME = "Proof of Work"
 DESC = ("A field guide to surviving the engineering market with AI everywhere. "
         "Read where hiring actually is, build real projects, and turn each one into proof that gets you hired.")
@@ -240,8 +239,8 @@ def render(page, src2out):
 
 
 # ---------------------------------------------------------------- templates
-def head(page_out, title, desc, extra="", canonical=None):
-    root = root_of(page_out)
+def head(page_out, title, desc, extra="", canonical=None, root=None, noindex=False):
+    root = root_of(page_out) if root is None else root
     full_title = title if title == SITE_NAME else "%s | %s" % (title, SITE_NAME)
     url = SITE_URL + (canonical if canonical is not None else page_out)
     return f"""<!doctype html>
@@ -250,7 +249,7 @@ def head(page_out, title, desc, extra="", canonical=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
-<meta name="description" content="{esc(desc, quote=True)}">
+<meta name="description" content="{esc(desc, quote=True)}">{'<meta name="robots" content="noindex">' if noindex else ""}
 <meta name="theme-color" content="#4B3BFF">
 <link rel="icon" type="image/svg+xml" href="{root}assets/logo.svg">
 <link rel="canonical" href="{esc(url)}">
@@ -278,8 +277,8 @@ def chapter_progress_block():
             '<div class="bar"><i data-progress-bar></i></div></div>')
 
 
-def header(page_out, active, chapters):
-    root = root_of(page_out)
+def header(page_out, active, chapters, root=None):
+    root = root_of(page_out) if root is None else root
     nav = "".join('<a href="%s%s"%s>%s</a>' % (root, href, ' aria-current="page"' if key == active else "", label)
                   for label, href, key in NAV)
     first = chapters[0].out if chapters else "guide/index.html"
@@ -306,8 +305,8 @@ def header(page_out, active, chapters):
 </header>"""
 
 
-def footer(page_out):
-    root = root_of(page_out)
+def footer(page_out, root=None):
+    root = root_of(page_out) if root is None else root
     return f"""<footer class="site-footer"><span>MIT licensed. Built in public, and pull requests are welcome.</span>
 <span><a href="{root}guide/index.html">Guide</a><a href="{root}projects/index.html">Projects</a><a href="{root}library/index.html">Library</a><a href="{GH}">GitHub</a></span></footer>
 <script src="{root}static/app.js" defer></script>
@@ -337,17 +336,6 @@ def sidebar_chapters(page, chapters):
             '<div class="side-list">%s</div>%s</aside>' % (items, chapter_progress_block()))
 
 
-def sidebar_library(page, libs):
-    root = root_of(page.out)
-    items = '<a class="side-item"%s href="%slibrary/index.html"><span class="n"></span><span>Overview</span></a>' % (
-        ' aria-current="page"' if page.kind == "library-index" else "", root)
-    for p in libs:
-        cur = ' aria-current="page"' if p.out == page.out else ""
-        items += '<a class="side-item"%s href="%s%s"><span class="n"></span><span>%s</span></a>' % (cur, root, p.out, esc(p.title))
-    return '<aside class="sidebar" aria-label="Library"><div class="eyebrow">Library</div><div class="side-list">%s</div>%s</aside>' % (
-        items, chapter_progress_block())
-
-
 def toc_html(page, extra_label="On this page"):
     if not page.toc:
         return '<aside class="toc"></aside>'
@@ -361,11 +349,29 @@ def toc_h2_only(page):
     page.toc = [(i, n) for i, n in page.toc if re.search(r'<h2[^>]*id="%s"' % re.escape(i), page.html)]
 
 
-def pager(page, prev, nxt):
+def chap_menu(page, chapters):
+    """Collapsible chapter list shown on narrow screens, where the sidebar is hidden."""
+    root = root_of(page.out)
+    cur_num = chapter_num_name(page)[0] if page.kind == "chapter" else None
+    cur_name = chapter_num_name(page)[1] if page.kind == "chapter" else "The Guide"
+    items = ""
+    for c in chapters:
+        num, name = chapter_num_name(c)
+        cur = ' aria-current="page"' if c.out == page.out else ""
+        items += ('<a class="side-item" data-chap="%s" href="%s%s"%s><span class="n">%s</span><span>%s</span></a>'
+                  % (num, root, c.out, cur, num, esc(name)))
+    items += '<a class="side-item" data-chap="08" href="%slibrary/index.html"><span class="n">08</span><span>Library</span></a>' % root
+    chev = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="#14123A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    return ('<details class="chap-menu"><summary><span class="n">%s</span><span class="t">%s</span>%s</summary>'
+            '<div class="body"><div class="side-list">%s</div>%s</div></details>'
+            % (cur_num or "", esc(cur_name), chev, items, chapter_progress_block()))
+
+
+def pager(page, prev, nxt, prev_arrow=False):
     root = root_of(page.out)
     p = n = ""
     if prev:
-        p = '<a class="prev" href="%s%s"><small>%s</small><b>%s</b></a>' % (root, prev[1], esc(prev[0]), esc(prev[2]))
+        p = '<a class="prev" href="%s%s"><small>%s</small><b>%s%s</b></a>' % (root, prev[1], esc(prev[0]), "&larr; " if prev_arrow else "", esc(prev[2]))
     if nxt:
         n = '<a class="next" href="%s%s"><small>%s</small><b>%s &rarr;</b></a>' % (root, nxt[1], esc(nxt[0]), esc(nxt[2]))
     return '<nav class="pager" aria-label="Previous and next">%s%s</nav>' % (p, n)
@@ -396,7 +402,7 @@ def build_chapter(page, chapters, ctx):
     desc = "%s. %s" % (name, lede)
     out = head(page.out, name, desc) + header(page.out, "guide", chapters)
     out += '<main id="main" class="doc">' + sidebar_chapters(page, chapters)
-    out += f"""<article class="main">
+    out += f"""<article class="main">{chap_menu(page, chapters)}
 <header class="doc-head"><div class="txt"><div class="meta"><span class="chip">Chapter {num} of {chapters_total:02d}</span><span class="t">{mins} min read</span></div>
 <h1>{esc(name)}</h1><p class="lede">{esc(lede)}</p></div>
 <div class="art" role="img" aria-label="The Foreman, {esc(name)} pose" style="background-image:url({root}assets/foreman/{pose}.png)"></div></header>
@@ -422,7 +428,7 @@ def build_guide_index(page, chapters):
     out = head(page.out, "The Guide", first_paragraph(page.body_md)) + header(page.out, "guide", chapters)
     out += '<main id="main" class="doc">' + sidebar_chapters(page, chapters)
     first = chapters[0]
-    out += f"""<article class="main">
+    out += f"""<article class="main">{chap_menu(page, chapters)}
 <header class="doc-head"><div class="txt"><div class="meta"><span class="chip">The guide</span><span class="t">{read_minutes(page.body_md)} min read</span></div>
 <h1>{esc(strip_md(page.title.replace('Proof of Work: ', '').capitalize()) or 'The guide')}</h1></div>
 <div class="art" role="img" aria-label="The Foreman" style="background-image:url({root}assets/foreman/{pose}.png)"></div></header>
@@ -432,119 +438,570 @@ def build_guide_index(page, chapters):
     write(page.out, out)
 
 
-LANES = [("backend", "Backend", r"backend"), ("frontend", "Frontend", r"frontend"), ("data", "Data and ML", r"\bdata\b"),
-         ("ai", "AI engineering", r"\bai\b"), ("devops", "DevOps and SRE", r"devops|sre"), ("embedded", "Embedded", r"embedded"),
-         ("mobile", "Mobile", r"mobile"), ("security", "Security", r"security"), ("platform", "Platform", r"platform")]
+# ---------------------------------------------------------------- shared helpers for designed pages
+CTX = {}
+CHECK_SVG = ('<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#4B3BFF"/>'
+             '<path d="M6 11.5 L9.5 15 L16 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ARROW = "&rarr;"
+
+
+def inline(md_text, page=None):
+    """Render a short markdown fragment as inline HTML (no wrapping paragraph)."""
+    h = make_md().convert(md_text.strip())
+    h = re.sub(r"^<p>(.*)</p>$", r"\1", h.strip(), flags=re.S)
+    if page is not None:
+        h = rewrite_links(h, page, CTX["src2out"])
+    return h
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def split_sections(md_text):
+    """Split markdown into (preamble, [(heading, body_md), ...]) on level-2 headings, ignoring fenced code."""
+    pre, secs, cur, fence = [], [], None, False
+    for line in md_text.split("\n"):
+        if line.strip().startswith("```"):
+            fence = not fence
+        m = None if fence else re.match(r"##\s+(.+?)\s*$", line)
+        if m:
+            cur = [strip_md(m.group(1)), []]
+            secs.append(cur)
+        elif cur is None:
+            pre.append(line)
+        else:
+            cur[1].append(line)
+    return "\n".join(pre), [(h, "\n".join(b).strip("\n")) for h, b in secs]
+
+
+def list_items(md_text, task=False):
+    pat = r"^[-*]\s+\[[ xX]\]\s+(.+)$" if task else r"^[-*]\s+(.+)$"
+    return re.findall(pat, md_text, re.M)
+
+
+def first_sentence(s):
+    return re.split(r"(?<=[.!?])\s+", s.strip(), maxsplit=1)[0]
+
+
+def hours_label(h):
+    m = re.match(r"(\d+(?:\.\d+)?|N)\b", h or "")
+    return ("%s hrs" % m.group(1)) if m else (h or "")
+
+
+# ---------------------------------------------------------------- projects: data
+LANES = [("ai", "AI engineering", r"\bai\b"), ("backend", "Backend and platform", r"backend|platform"),
+         ("frontend", "Frontend and mobile", r"frontend|mobile"), ("data", "Data and ML", r"\bdata\b|\bml\b"),
+         ("devops", "DevOps and SRE", r"devops|sre"), ("embedded", "Embedded", r"embedded"), ("security", "Security", r"security")]
+LANE_LABEL = {k: n for k, n, _ in LANES}
+
+
+def parse_meta(pre):
+    meta = {}
+    for m in re.finditer(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$", pre, re.M):
+        meta[m.group(1).strip().lower()] = m.group(2).strip()
+    return meta
+
+
+def parse_milestones(md_text):
+    out = []
+    for line in md_text.split("\n"):
+        m = re.match(r"^\d+\.\s+(.*)$", line.strip())
+        if not m:
+            continue
+        body = m.group(1)
+        t = re.match(r"\*\*(.+?)\s*\((?:about\s+)?([\d.]+(?:\s*(?:-|to)\s*[\d.]+)?)\s*hours?\)\s*[.:]?\*\*\s*[.:]?\s*(.*)$", body)
+        if t:
+            out.append((strip_md(t.group(1)), t.group(2), t.group(3)))
+            continue
+        t = re.match(r"\*\*(.+?)\*\*\s*[.:]?\s*(.*)$", body)
+        out.append((strip_md(t.group(1)), "", t.group(2)) if t else (strip_md(body), "", ""))
+    return out
 
 
 def brief_info(page):
-    md = make_md()
-    meta = {}
-    for m in re.finditer(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$", page.body_md, re.M):
-        meta[m.group(1).strip().lower()] = m.group(2).strip()
+    pre, secs = split_sections(page.body_md)
+    meta = parse_meta(pre)
+    sec = {h.lower(): b for h, b in secs}
     level = re.match(r"L(\d)", meta.get("level", ""))
     level = "L" + level.group(1) if level else "L?"
     lane_full = strip_md(meta.get("lane", ""))
-    primary = re.split(r"\(|,| and ", lane_full)[0].strip()
-    tags = [k for k, _, rx in LANES if re.search(rx, lane_full.split("(")[0].lower())]
-    hrs = meta.get("estimated hours", "")
-    summ = re.search(r"##\s+Summary\s*\n+(.+?)(?:\n\s*\n|\Z)", page.body_md, re.S)
-    summary = strip_md(summ.group(1).replace("\n", " ")) if summ else ""
-    crit = []
-    a = re.search(r"##\s+Acceptance criteria\s*\n(.*?)(?=\n##\s|\Z)", page.body_md, re.S)
-    if a:
-        crit = [strip_md(x) for x in re.findall(r"^- \[ \]\s*(.+)$", a.group(1), re.M)]
-    stretch = []
-    s = re.search(r"##\s+Stretch goals\s*\n(.*?)(?=\n##\s|\Z)", page.body_md, re.S)
-    if s:
-        stretch = [strip_md(x) for x in re.findall(r"^- (.+)$", s.group(1), re.M)]
-    proof = []
-    pr = re.search(r"##\s+Proof to publish\s*\n(.*?)(?=\n##\s|\Z)", page.body_md, re.S)
-    if pr:
-        proof = [strip_md(x) for x in re.findall(r"^- (.+)$", pr.group(1), re.M)]
-    num = re.match(r"(\d\d)-", posixpath.basename(page.src)).group(1)
-    page.meta = dict(level=level, lane=primary or lane_full, lane_full=lane_full, tags=tags, hours=hrs, summary=summary,
-                     crit=crit, stretch=stretch, proof=proof, num=num,
-                     name=re.sub(r"^\d+\.\s*", "", page.title))
+    lane = re.sub(r"\s*\(.*$", "", lane_full).strip()
+    found = []
+    for k, _, rx in LANES:
+        m = re.search(rx, lane.lower())
+        if m:
+            found.append((m.start(), k))
+    tags = [k for _, k in sorted(found)]
+    summary_md = " ".join(sec.get("summary", "").split())
+    h1 = re.sub(r"^(\d+|NN)\.\s*", "", page.title)
+    m = re.match(r"(\d\d)-", posixpath.basename(page.src))
+    card = CTX.get("readme", {}).get(m.group(1) if m else "", None)
+    name = card[0] if card else h1
+    short = re.sub(r"^(Build an?|Capstone:)\s+", "", name)
+    short = short[:1].upper() + short[1:]
+    page.meta = dict(
+        level=level, lane=lane or lane_full, tags=tags, hours=meta.get("estimated hours", ""), prereq=meta.get("prerequisites", ""),
+        h1=h1, card_lane=(card[1] if card else ""), summary=strip_md(summary_md), summary_md=summary_md, sec=sec, secs=secs, num=m.group(1) if m else "NN",
+        name=name, short=short, capstone=name.lower().startswith("capstone"),
+        crit=[strip_md(x) for x in list_items(sec.get("acceptance criteria", ""), task=True)],
+        proof=[strip_md(x) for x in list_items(sec.get("proof to publish", ""))],
+        learn=list_items(sec.get("what you'll learn", "")),
+        stretch=[strip_md(x) for x in list_items(sec.get("stretch goals", ""))],
+    )
 
 
-def build_brief(page, briefs, chapters):
+def card_title(name):
+    """Short title for a card: drop a trailing qualifier so titles stay on one or two lines."""
+    if name.lower().startswith("capstone"):
+        return re.split(r"\s+with\s+", name)[0]
+    if ":" in name:
+        return name.split(":")[0]
+    if len(name) > 36:
+        head_ = name.split(" with ")[0]
+        if head_ != name and len(head_) >= 16:
+            return head_
+    return name
+
+
+def lvl_class(level, capstone=False):
+    return "lv-cap" if capstone else "lv" + level[1:]
+
+
+# ---------------------------------------------------------------- brief page
+def proof_labels(items):
+    out = []
+    for it in items[:3]:
+        t = re.split(r"[,:;]| across | with | and | of | that | for | in ", strip_md(it), maxsplit=1)[0]
+        words = [w for w in t.split() if w.lower() not in ("the", "a", "an", "your", "most")][:3]
+        out.append(" ".join(words).capitalize() if words else it[:20])
+    return out
+
+
+def tile_lists(html_):
+    """Ordered lists of short items become a two-column tile grid (bucket lists in a spec)."""
+    def fix(mm):
+        items = re.findall(r"<li>(.*?)</li>", mm.group(0), flags=re.S)
+        if len(items) >= 4 and all(len(re.sub(r"<[^>]+>", "", i)) <= 60 for i in items):
+            return '<ol class="tiles">%s</ol>' % "".join("<li><b>%d</b><span>%s</span></li>" % (k + 1, i.strip()) for k, i in enumerate(items))
+        return mm.group(0)
+    return re.sub(r"<ol>.*?</ol>", fix, html_, flags=re.S)
+
+
+def build_brief(page, briefs, chapters, template=False):
     m = page.meta
-    i = briefs.index(page)
+    root = root_of(page.out)
+    hrs = hours_label(m["hours"])
+    toc = []
+    sections_html = ""
+    n = 0
+    for h, body in m["secs"]:
+        key = h.lower()
+        sid = slug(h)
+        if key == "summary":
+            continue
+        toc.append((sid, h))
+        if key == "what you'll learn":
+            items = "".join("<li>%s<span>%s</span></li>" % (CHECK_SVG, inline(x, page)) for x in m["learn"])
+            sections_html += '<section class="b-learn" id="%s"><h2>%s</h2><ul>%s</ul></section>' % (sid, esc(h), items)
+            continue
+        if key == "proof to publish":
+            labels = proof_labels(m["proof"])
+            items = "".join("<li>%s<span>%s</span></li>" % (CHECK_SVG, inline(x, page)) for x in m["proof"])
+            tiles = "".join('<div class="t"><small>%s</small><i></i></div>' % esc(l) for l in labels)
+            hm = re.match(r"\d+", m["hours"] or "")
+            part = ("Part of the %s hours" % hm.group(0)) if hm else ""
+            tpl = "%sprojects/template.html" % root
+            sections_html += f"""<section class="b-proof" id="{sid}"><div class="top"><span class="chip chip-solid">Proof to publish</span><span class="part">{esc(part)}</span></div>
+<h2>Publish a proof card, not just a repo</h2>
+<div class="cols"><ul>{items}</ul>
+<div class="pcard"><div class="r">{LOGO_SVG.format(s=32)}<span class="tag">Proof card</span></div><b>{esc(m['name'])}</b>
+<div class="tiles">{tiles}</div><p>{esc(m['level'])} &middot; {esc(m['lane'])}</p></div></div>
+<div class="foot"><span>Fill the card with your own numbers, then link it from your portfolio</span><a class="btn btn-dark" href="{tpl}">Open template</a></div></section>"""
+            continue
+        n += 1
+        head_ = '<div class="num">%02d</div><h2>%s</h2>' % (n, esc(h))
+        if key == "milestones":
+            ms = parse_milestones(body)
+            rows = ""
+            for i, (nm, hr, desc) in enumerate(ms):
+                last = i == len(ms) - 1
+                pill = '<span class="hr">%s HRS</span>' % esc(hr) if hr else ""
+                rows += ('<li><div class="rail"><span class="dot%s">%d</span>%s</div><div class="txt"><div class="r"><b>%s</b>%s</div><p>%s</p></div></li>'
+                         % (" last" if last else "", i + 1, "" if last else "<i></i>", esc(nm), pill, inline(desc[:1].upper() + desc[1:], page) if desc else ""))
+            sections_html += '<section class="b-sec" id="%s">%s<ol class="miles">%s</ol></section>' % (sid, head_, rows)
+        elif key == "acceptance criteria":
+            intro = "" if re.match(r"\s*[-*]\s+\[", body) else re.split(r"\n\s*[-*]\s+\[", body, maxsplit=1)[0].strip()
+            rows = ""
+            for i, c in enumerate(list_items(body, task=True)):
+                rows += ('<li><label><input type="checkbox" data-crit="%d"><span class="box"></span><span class="t">%s</span></label></li>'
+                         % (i, inline(c, page)))
+            sections_html += ('<section class="b-sec" id="%s">%s%s<ul class="crit" data-brief="%s">%s</ul></section>'
+                              % (sid, head_, ("<p>%s</p>" % inline(intro, page)) if intro else "", esc(m["num"]), rows))
+        elif key == "stretch goals":
+            rows = "".join('<li><span class="ring"></span><span>%s</span></li>' % inline(x, page) for x in list_items(body))
+            sections_html += '<section class="b-sec" id="%s">%s<ul class="stretch-list">%s</ul></section>' % (sid, head_, rows)
+        elif key == "rubric":
+            intro = "" if body.lstrip().startswith("|") else re.split(r"\n\s*\|", body, maxsplit=1)[0].strip()
+            tbl = [l for l in body.split("\n") if l.strip().startswith("|")]
+            cells = [[c.strip() for c in l.strip().strip("|").split("|")] for l in tbl if not re.match(r"^\|[\s:|-]+\|$", l.strip())]
+            thead = "".join("<th%s>%s</th>" % (' class="solid"' if c.lower() == "solid" else "", esc(c)) for c in cells[0]) if cells else ""
+            trs = ""
+            for r in cells[1:]:
+                tds = ""
+                for j, c in enumerate(r):
+                    cls = ' class="solid"' if j < len(cells[0]) and cells[0][j].lower() == "solid" else ""
+                    tds += ('<th scope="row">%s</th>' % inline(c, page)) if j == 0 else '<td%s data-l="%s">%s</td>' % (cls, esc(cells[0][j]) if j < len(cells[0]) else "", inline(c, page))
+                trs += "<tr>%s</tr>" % tds
+            sections_html += ('<section class="b-sec" id="%s">%s%s<div class="rubric"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></section>'
+                              % (sid, head_, ("<p>%s</p>" % inline(intro, page)) if intro else "", thead, trs))
+        else:
+            body_html = decorate(rewrite_links(make_md().convert(clean_emoji(body)), page, CTX["src2out"]), page)
+            sections_html += '<section class="b-sec" id="%s">%s<div class="prose">%s</div></section>' % (sid, head_, tile_lists(body_html))
+    # sidebar: briefs in the same lane, ordered by level then number
+    primary = m["tags"][0] if m["tags"] else None
+    if template or primary is None:
+        eyebrow, side_items = "Project briefs", ""
+    else:
+        eyebrow = LANE_LABEL[primary] + " briefs"
+        peers = sorted([b for b in briefs if primary in b.meta["tags"]], key=lambda b: (b.meta["level"], b.meta["num"]))
+        side_items = "".join('<a class="side-item"%s href="%s%s"><span class="n">%s</span><span>%s</span></a>'
+                             % (' aria-current="page"' if b.out == page.out else "", root, b.out, b.meta["num"], esc(b.meta["short"]))
+                             for b in peers)
+    side = ('<aside class="sidebar brief-side" aria-label="Briefs in this lane"><div class="eyebrow">%s</div><div class="side-list">%s</div>'
+            '<div class="all"><a href="%sprojects/index.html">&larr; All %d briefs</a></div></aside>' % (esc(eyebrow), side_items, root, len(briefs)))
     prev = nxt = None
-    if i > 0:
-        prev = ("Previous brief", briefs[i - 1].out, briefs[i - 1].meta["name"])
-    else:
-        prev = ("All briefs", "projects/index.html", "Project briefs")
-    if i + 1 < len(briefs):
-        nxt = ("Next brief", briefs[i + 1].out, briefs[i + 1].meta["name"])
-    else:
-        nxt = ("Back to", "projects/index.html", "All briefs")
-    hrs = ("~%s hrs" % m["hours"]) if re.match(r"^\d+$", m["hours"]) else m["hours"]
-    # the meta table duplicates the chips; drop it from the body
-    body = re.sub(r'<div class="table-wrap"><table>\s*<thead>\s*<tr>\s*<th>Field</th>.*?</table></div>', "", page.html, count=1, flags=re.S)
-    toc_h2_only(page)
-    out = head(page.out, m["name"], m["summary"][:200] or DESC) + header(page.out, "projects", chapters)
-    out += '<main id="main" class="doc">'
-    out += f"""<article class="main">
-<header class="doc-head"><div class="txt"><div class="meta"><span class="chip">Brief {m['num']}</span></div>
-<h1>{esc(m['name'])}</h1>
-<div class="brief-facts"><span class="chip">{esc(m['level'])}</span><span class="chip">{esc(m['lane'])}</span><span class="chip">{esc(hrs)}</span></div></div></header>
-<div class="prose">{body}</div>
-{pager(page, prev, nxt)}
-</article>""" + toc_html(page) + "</main>" + footer(page.out)
+    if not template:
+        i = briefs.index(page)
+        if i > 0:
+            p = briefs[i - 1]
+            prev = ("Previous, brief %s" % p.meta["num"], p.out, p.meta["name"])
+        if i + 1 < len(briefs):
+            q = briefs[i + 1]
+            nxt = ("Next, brief %s" % q.meta["num"], q.out, q.meta["name"])
+    pg = pager(page, prev, nxt, prev_arrow=True) if (prev or nxt) else ""
+    toc_items = "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for i, t in toc)
+    ncrit = len(m["crit"])
+    progress = ""
+    if ncrit:
+        progress = (f'<div class="b-progress"><div class="r"><b>Your progress</b><span data-crit-count>0 of {ncrit}</span></div>'
+                    f'<div class="bar"><i data-crit-bar></i></div><p>Criteria checked in this browser</p>'
+                    f'<button class="btn btn-dark" type="button" data-crit-all>Mark complete</button></div>')
+    tocs = ('<aside class="toc" aria-label="On this page"><div class="grp"><div class="eyebrow">On this page</div><ul>%s</ul></div>%s'
+            '<a class="edit" href="%s/edit/main/%s">Edit this brief on GitHub</a></aside>' % (toc_items, progress, GH, page.src))
+    chip = "Template" if template else "Brief %s &middot; %s" % (m["num"], esc(m["level"]))
+    facts = ('<span class="chip chip-light">%s</span><span class="chip chip-light">%s</span>' % (esc(m["lane"]), esc(hrs))) if m["lane"] else ""
+    prereq = ('<p class="prereq"><b>Prerequisites:</b> %s</p>' % inline(m["prereq"], page)) if m["prereq"] and not template else ""
+    out = head(page.out, m["h1"], (m["summary"] or DESC)[:200]) + header(page.out, "projects", chapters)
+    out += '<main id="main" class="doc brief">' + side + f"""<article class="main">
+<header class="doc-head"><div class="txt"><div class="meta"><span class="chip chip-solid">{chip}</span>{facts}</div>
+<h1>{esc(m['h1'])}</h1><p class="lede">{inline(m['summary_md'], page)}</p>{prereq}</div>
+<div class="art" role="img" aria-label="The Foreman" style="background-image:url({root}assets/foreman/02-agents.png)"></div></header>
+{sections_html}{pg}
+</article>""" + tocs + "</main>" + footer(page.out)
     write(page.out, out)
 
 
-def build_projects_index(page, briefs, chapters, ctx):
-    levels = sorted({b.meta["level"] for b in briefs})
-    lane_keys = [(k, n) for k, n, _ in LANES if any(k in b.meta["tags"] for b in briefs)]
-    lvl_chips = '<button type="button" data-value="all" aria-pressed="true">All</button>' + "".join(
-        '<button type="button" data-value="%s" aria-pressed="false">%s</button>' % (l, l) for l in levels)
-    lane_chips = '<button type="button" data-value="all" aria-pressed="true">All</button>' + "".join(
-        '<button type="button" data-value="%s" aria-pressed="false">%s</button>' % (k, esc(n)) for k, n in lane_keys)
+# ---------------------------------------------------------------- projects index
+def ladder_rows():
+    txt = read(ROOT / "guide" / "03-project-ladder.md")
+    rows = []
+    for m in re.finditer(r"^\|\s*(L\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$", txt, re.M):
+        d = re.sub(r"^You can\s+", "", m.group(3).strip())
+        rows.append((m.group(1), m.group(2), d[:1].upper() + d[1:].rstrip(".") + ".", m.group(4)))
+    return rows
+
+
+def build_projects_index(page, briefs, chapters):
     root = root_of(page.out)
+    levels = sorted({b.meta["level"] for b in briefs})
+    lane_keys = [(k, nm) for k, nm, _ in LANES if any(k in b.meta["tags"] for b in briefs)]
+    lvl_chips = '<button type="button" data-value="all" aria-pressed="true">All levels</button>' + "".join(
+        '<button type="button" data-value="%s" aria-pressed="false">%s &middot; %d</button>'
+        % (l, l, sum(1 for b in briefs if b.meta["level"] == l)) for l in levels)
+    lane_chips = '<button type="button" data-value="all" aria-pressed="true">All lanes</button>' + "".join(
+        '<button type="button" data-value="%s" aria-pressed="false">%s</button>' % (k, esc(nm)) for k, nm in lane_keys)
     cards = ""
     for b in briefs:
         m = b.meta
-        hrs = ("~%s hrs" % m["hours"]) if re.match(r"^\d+$", m["hours"]) else m["hours"]
-        cards += (f'<a class="brief-card" href="{root}{b.out}" data-level="{esc(m["level"])}" data-lanes="{" ".join(m["tags"])}">'
-                  f'<div class="top"><span class="chip">{esc(m["level"])} &middot; Brief {m["num"]}</span><span class="hrs">{esc(hrs)}</span></div>'
-                  f'<h2>{esc(m["name"])}</h2><p>{esc(m["summary"])}</p><span class="lane">{esc(m["lane"])}</span></a>')
-    # rest of README: drop the brief table so the list above replaces it
-    md = make_md()
-    rest_md = re.sub(r"^\|[^\n]*\n(?:\|[^\n]*\n?)+", "", clean_emoji(page.body_md), count=1, flags=re.M)
-    rest = rewrite_links(md.convert(rest_md), page, ctx["src2out"])
-    rest = decorate(rest, page)
-    intro = first_paragraph(page.body_md)
+        pill = "L5 CAPSTONE" if m["capstone"] else m["level"]
+        cards += (f'<a class="brief-card{" cap" if m["capstone"] else ""}" href="{root}{b.out}" data-level="{esc(m["level"])}" data-lanes="{" ".join(m["tags"])}">'
+                  f'<div class="top"><span class="no">{m["num"]}</span><span class="pill {lvl_class(m["level"], m["capstone"])}">{esc(pill)}</span></div>'
+                  f'<h2>{esc(card_title(m["name"]))}</h2><p>{esc(first_sentence(m["summary"]))}</p>'
+                  f'<div class="foot"><span class="lane">{esc(m["card_lane"] or m["lane"])}</span><span class="hrs">{esc(hours_label(m["hours"]))}</span></div></a>')
+    rungs = "".join(f'<div class="rung"><span class="l">{esc(l)}</span><b>{esc(nm)}</b><p>{esc(d)}</p><span class="h">{esc(h)}</span></div>'
+                    for l, nm, d, h in ladder_rows())
+    intro = ("Every brief has a spec, milestones, acceptance criteria and a rubric. Start one rung above your highest shipped level, "
+             "and finish it with a proof card you can link anywhere.")
     out = head(page.out, "Project briefs", intro) + header(page.out, "projects", chapters)
-    out += f"""<main id="main">
-<section class="page-head"><div class="eyebrow">Projects</div><h1>Project briefs</h1><p>{esc(intro)}</p></section>
+    out += f"""<main id="main" class="projects">
+<section class="p-hero"><div class="txt"><div class="meta"><span class="chip">The project ladder</span><span class="t">{len(briefs)} briefs &middot; {levels[0]} to {levels[-1]}</span></div>
+<h1>Pick a brief.<br>Ship the proof.</h1><p>{esc(intro)}</p></div>
+<div class="art" role="img" aria-label="The Foreman climbing a tower of blocks" style="background-image:url({root}assets/foreman/03-ladder.png)"></div></section>
 <section class="filters" aria-label="Filter briefs">
-<div class="filter-row"><span class="k">Level</span><div class="chips" data-filter="level">{lvl_chips}</div></div>
-<div class="filter-row"><span class="k">Lane</span><div class="chips" data-filter="lane">{lane_chips}</div></div></section>
+<div class="filter-row"><span class="k">Level</span><div class="chips lvl-chips" data-filter="level">{lvl_chips}</div></div>
+<div class="filter-row"><span class="k">Lane</span><div class="chips lane-chips" data-filter="lane">{lane_chips}</div></div></section>
 <section class="brief-list" id="brief-list">{cards}</section>
 <p class="empty" id="brief-empty" hidden>No briefs match that combination yet.</p>
-<section class="below"><div class="prose">{rest}</div></section></main>""" + footer(page.out)
+<section class="levels"><div class="lh"><div><span class="eyebrow">How levels work</span><h2>One rung at a time. Never two.</h2></div>
+<p>Pick one rung above your last shipped project, and multiply the hour estimate by 1.5 before you commit.</p></div><div class="rungs">{rungs}</div></section>
+<section class="missing"><div class="l"><div class="art" role="img" aria-label="The Foreman reading" style="background-image:url({root}assets/foreman/08-library.png)"></div>
+<div><h2>Missing a brief you wish existed?</h2><p>Briefs are original, concrete and finishable in the stated hours. Start from the template and open a pull request.</p></div></div>
+<div class="r"><a class="lnk" href="{root}projects/template.html">Read the template</a><a class="btn btn-dark btn-lg" href="{GH}/blob/main/CONTRIBUTING.md">Write a brief {ARROW}</a></div></section></main>""" + footer(page.out)
     write(page.out, out)
 
 
-def build_simple(page, chapters, active, sidebar, label):
-    toc_h2_only(page)
+# ---------------------------------------------------------------- library data
+SHORT = {"Artificial Intelligence & Machine Learning": "AI & Machine Learning", "Computer Science Fundamentals": "CS Fundamentals",
+         "Data Science, Analytics & Big Data": "Data Science & Big Data", "DevOps, Cloud & Site Reliability": "DevOps, Cloud & SRE",
+         "IoT, Embedded Systems & Robotics": "IoT & Robotics"}
+DIFF = {"\U0001F7E2": ("1", "Beginner"), "\U0001F7E1": ("2", "Intermediate"), "\U0001F534": ("3", "Advanced")}
+NUM_WORDS = {10: "Ten", 12: "Twelve", 15: "Fifteen", 16: "Sixteen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one",
+             22: "Twenty-two", 24: "Twenty-four", 25: "Twenty-five"}
+
+
+def split_row(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def split_tags(s):
+    out, depth, cur = [], 0, ""
+    for ch in strip_md(s):
+        depth += ch == "("
+        depth -= ch == ")"
+        if ch == "," and depth <= 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def parse_library(page):
+    """Parse a library markdown file into groups of table rows (plus lede, ethics notice and counts)."""
+    groups, cur = [], None
+    lede = ethics = ""
+    for line in page.body_md.split("\n"):
+        s = line.strip()
+        mh = re.match(r"###\s+(.+)$", s)
+        ms = re.match(r"<summary>(.*)</summary>", s)
+        if mh or ms:
+            title = strip_md(re.sub(r"<[^>]+>", "", (mh or ms).group(1)))
+            cur = dict(title=EMOJI_RE.sub("", title).strip(), header=None, rows=[], note="")
+            groups.append(cur)
+            continue
+        if s.startswith("|"):
+            if cur is None:
+                cur = dict(title="", header=None, rows=[], note="")
+                groups.append(cur)
+            if re.match(r"^[\s:|-]+$", s):
+                continue
+            cells = split_row(s)
+            if cur["header"] is None:
+                cur["header"] = cells
+            else:
+                cur["rows"].append(cells)
+            continue
+        mk = re.match(r"\*\*Key Technologies:\*\*\s*(.+)$", s)
+        if mk and cur is not None:
+            cur["note"] = mk.group(1)
+            continue
+        if s.startswith(">"):
+            t = s.lstrip("> ").strip()
+            if "Ethics Notice" in t:
+                ethics = strip_md(EMOJI_RE.sub("", re.sub(r"^\*\*.*?Ethics Notice:\*\*\s*", "", t))).strip()
+            elif not t.startswith("Legend") and not lede:
+                lede = strip_md(t)
+            continue
+        if s and not s.startswith(("#", "<")) and cur is None and not lede:
+            lede = strip_md(s)
+    groups = [g for g in groups if g["header"]]
+    count = 0
+    for g in groups:
+        di = next((i for i, h in enumerate(g["header"]) if h.lower() == "difficulty"), None)
+        g["count"] = sum(1 for r in g["rows"] if di is not None and len(r) > di and any(e in r[di] for e in DIFF))
+        count += g["count"]
+    return dict(groups=groups, count=count, lede=lede, ethics=ethics)
+
+
+def parse_audit():
+    t = read(ROOT / "library" / "LINK-AUDIT.md")
+    a = {}
+    for m in re.finditer(r"^\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*$", t, re.M):
+        a[m.group(1).lower()] = int(m.group(2))
+
+    def get(prefix):
+        return next((v for k, v in a.items() if k.startswith(prefix)), 0)
+    d = re.search(r"on (\d{4}-\d{2}-\d{2})", t)
+    return dict(ok=get("ok"), redirected=get("redirected"), blocked=get("blocked"), broken=get("broken"),
+                unique=get("unique"), entries=get("project entries"), date=d.group(1) if d else "")
+
+
+def lib_cell(page, header, cell):
+    h = header.lower()
+    if h == "difficulty":
+        for e, (n, name) in DIFF.items():
+            if e in cell:
+                return '<span class="pill dl-%s">%s</span>' % (n, name)
+        return esc(cell)
+    if h in ("stack", "language"):
+        return '<span class="tags">%s</span>' % "".join('<span class="tag">%s</span>' % esc(t) for t in split_tags(cell))
+    h_ = inline(cell, page)
+    return re.sub(r'<a href="(https?://[^"]*)"', r'<a href="\1" target="_blank" rel="noopener"', h_)
+
+
+def lib_table(page, g):
+    hd = g["header"]
+    kinds = []
+    for h in hd:
+        k = h.lower()
+        kinds.append("diff" if k == "difficulty" else "order" if k == "order" else "proj" if k in ("project", "tutorial") else
+                     "learn" if k.startswith("what you") else "tag" if k in ("stack", "language") else "text")
+    auto = "tag" if "stack" in [h.lower() for h in hd] else "learn" if "learn" in kinds else "proj"
+    widths = []
+    for k in kinds:
+        if k == "diff":
+            widths.append("136px")
+        elif k == "order":
+            widths.append("84px")
+        elif k == "text" or (k == "tag" and auto != "tag"):
+            widths.append("210px")
+        elif k == "proj" and auto != "proj":
+            widths.append("360px")
+        elif k == "learn" and auto != "learn":
+            widths.append("270px")
+        else:
+            widths.append("")
+    col = "".join('<col style="width:%s">' % w if w else "<col>" for w in widths)
+    th = "".join("<th>%s</th>" % esc(h) for h in hd)
+    body = ""
+    for r in g["rows"]:
+        r = (r + [""] * len(hd))[:len(hd)]
+        body += "<tr>%s</tr>" % "".join('<td class="c-%s" data-label="%s">%s</td>' % (k, esc(h), lib_cell(page, h, c)) for h, k, c in zip(hd, kinds, r))
+    return '<div class="lib-wrap"><table class="lib-table"><colgroup>%s</colgroup><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (col, th, body)
+
+
+def lib_sidebar(page, domains):
     root = root_of(page.out)
-    art = ""
-    if page.kind == "library-index":
-        art = '<div class="art" role="img" aria-label="The Foreman reading" style="background-image:url(%sassets/foreman/08-library.png)"></div>' % root
-    extra = mark_done("08", "Mark the library as explored") if page.kind == "library-index" else ""
-    prev_next = ""
-    out = head(page.out, page.title, first_paragraph(page.body_md) or DESC) + header(page.out, active, chapters)
-    out += '<main id="main" class="doc">' + sidebar
-    out += f"""<article class="main">
-<header class="doc-head"><div class="txt"><div class="meta"><span class="chip">{esc(label)}</span><span class="t">{read_minutes(page.body_md)} min read</span></div>
-<h1>{esc(page.title)}</h1></div>{art}</header>
-<div class="prose">{page.html}</div>{extra}{prev_next}
-</article>""" + toc_html(page) + "</main>" + footer(page.out)
+    items = ""
+    for d in domains:
+        cur = ' aria-current="page"' if d["out"] == page.out else ""
+        items += ('<a class="side-item"%s href="%s%s"><span class="nm">%s</span><span class="n">%d</span></a>'
+                  % (cur, root, d["out"], esc(SHORT.get(d["title"], d["title"])), d["count"]))
+    au = CTX["audit"]
+    return ('<aside class="sidebar lib-side" aria-label="Library domains"><div class="eyebrow">Library domains</div><div class="side-list">%s</div>'
+            '<div class="more"><a href="%slibrary/index.html">Library overview %s</a><a href="%slibrary/learning-paths.html">Learning paths %s</a></div>'
+            '<div class="lh"><b>Link health</b><p>%d broken of %d URLs. See <a href="%s/blob/main/library/LINK-AUDIT.md">LINK-AUDIT.md</a>.</p></div></aside>'
+            % (items, root, ARROW, root, ARROW, au["broken"], au["unique"], GH))
+
+
+def build_library_page(page, chapters, domains):
+    root = root_of(page.out)
+    lp = CTX["lib"][page.src]
+    is_lp = page.src.endswith("learning-paths.md")
+    ngroups = len(lp["groups"])
+    if is_lp:
+        label, meta = "Learning paths", "%d paths" % ngroups
+        lede = strip_md(re.sub(r"<[^>]+>.*", "", page.body_md.strip().split("\n\n")[0]))
+    else:
+        label = "Library domain"
+        meta = "%d projects in %d group%s" % (lp["count"], ngroups, "" if ngroups == 1 else "s")
+        lede = lp["lede"] or "%d tutorials, rated from Beginner to Advanced. Pick a group, then climb the difficulty." % lp["count"]
+    ethics = ('<div class="ethics"><span class="pill-dark">Ethics</span><p>%s</p></div>' % esc(lp["ethics"])) if lp["ethics"] else ""
+    secs = ""
+    for i, g in enumerate(lp["groups"]):
+        if is_lp:
+            eb = "%02d &middot; %d STEPS" % (i + 1, len(g["rows"]))
+        else:
+            eb = "%02d &middot; %d PROJECT%s" % (i + 1, g["count"], "" if g["count"] == 1 else "S")
+        head_ = ('<div class="eyebrow">%s</div><h2>%s</h2>' % (eb, esc(g["title"]))) if g["title"] else ""
+        note = ('<p class="tech"><b>Key technologies:</b> %s</p>' % esc(strip_md(g["note"]))) if g["note"] else ""
+        gid = ' id="%s"' % slug(g["title"]) if g["title"] else ""
+        secs += '<section class="lib-group%s"%s>%s%s%s</section>' % ("" if g["title"] else " bare", gid, head_, lib_table(page, g), note)
+    pg = ""
+    if not is_lp:
+        idx = next((k for k, d in enumerate(domains) if d["out"] == page.out), None)
+        if idx is not None:
+            p = domains[idx - 1] if idx > 0 else None
+            q = domains[idx + 1] if idx + 1 < len(domains) else None
+            pg = '<nav class="pager" aria-label="Previous and next domain">'
+            if p:
+                pg += '<a class="prev" href="%s%s"><small>Previous domain</small><b>%s</b></a>' % (root, p["out"], esc(SHORT.get(p["title"], p["title"])))
+            if q:
+                pg += '<a class="next" href="%s%s"><small>Next domain</small><b>%s %s</b></a>' % (root, q["out"], esc(SHORT.get(q["title"], q["title"])), ARROW)
+            pg += "</nav>"
+    out = head(page.out, page.title, lede[:200] or DESC) + header(page.out, "library", chapters)
+    out += '<main id="main" class="doc lib-doc">' + lib_sidebar(page, domains) + f"""<article class="main">
+<header class="doc-head"><div class="txt"><div class="meta"><span class="chip">{label}</span><span class="t">{esc(meta)}</span></div>
+<h1>{esc(page.title)}</h1><p class="lede">{esc(lede)}</p></div>
+<div class="art" role="img" aria-label="The Foreman reading" style="background-image:url({root}assets/foreman/08-library.png)"></div></header>
+{ethics}{secs}{pg}
+</article></main>""" + footer(page.out)
     write(page.out, out)
+
+
+def build_library_index(page, chapters, domains):
+    root = root_of(page.out)
+    au = CTX["audit"]
+    total = sum(d["count"] for d in domains)
+    top = max(d["count"] for d in domains) or 1
+    cards = "".join(
+        f'<a class="dcard" href="{root}{d["out"]}"><div><b class="n">{d["count"]}</b><span class="t">{esc(d["title"])}</span></div>'
+        f'<div class="bar"><i style="width:{max(round(d["count"] / top * 100), 3)}%"></i></div></a>' for d in domains)
+    nd = len(domains)
+    nw = NUM_WORDS.get(nd, str(nd))
+    lpg = CTX["lib"]["library/learning-paths.md"]["groups"]
+    feat = next((g for g in lpg if "cyber" in g["title"].lower()), lpg[0])
+    others = [g for g in lpg if g is not feat]
+    di = feat["header"].index("Difficulty")
+    pi = feat["header"].index("Project")
+    steps = ""
+    for i, r in enumerate(feat["rows"]):
+        n, name = next(((a, b) for e, (a, b) in DIFF.items() if e in r[di]), ("1", r[di]))
+        steps += f'<li><span class="o">{i + 1:02d}</span><span class="p">{esc(strip_md(r[pi]))}</span><span class="d"><span class="fp fp-{n}">{name}</span></span></li>'
+    lp_url = root + "library/learning-paths.html"
+    rows = "".join(f'<a class="lrow" href="{lp_url}#{slug(g["title"])}"><div><b>{esc(g["title"])}</b><p>{esc(", ".join(split_tags(g["note"])[:6]))}</p></div><span>{len(g["rows"])} steps</span></a>' for g in others)
+    tot = max(au["unique"], 1)
+    segs = [("ok", au["ok"], "OK"), ("red", au["redirected"], "Redirected"), ("blk", au["blocked"], "Blocked, unverified")]
+    bar = "".join(f'<i class="s-{k}" style="width:{v / tot * 100:.2f}%" title="{v} {lbl}"></i>' for k, v, lbl in segs if v)
+    chk = CHECK_SVG.replace('width="22" height="22"', 'width="20" height="20"')
+    out = head(page.out, "The Library", "%d curated project tutorials across %d domains, with difficulty ratings and learning paths." % (total, nd)) + header(page.out, "library", chapters)
+    out += f"""<main id="main" class="library">
+<section class="l-hero"><div class="txt"><span class="chip">Chapter 08 &middot; The Library</span>
+<h1>{total} projects.<br>Pick one. Build it.</h1>
+<p>A curated set of project-based tutorials, sorted by domain. Every entry has a difficulty rating, what you will learn, and the stack you will use. Have a target role? Start with a learning path.</p>
+<div class="cta-row"><a class="btn btn-primary btn-md" href="{lp_url}">Follow a learning path {ARROW}</a><a class="lnk" href="#domains">Browse {nd} domains</a></div></div>
+<div class="art" role="img" aria-label="The Foreman reading on a stack of books" style="background-image:url({root}assets/foreman/08-library.png)"></div></section>
+<section class="l-domains" id="domains"><div class="hd"><h2>{nw} domains, one library.</h2><p>Counts are table rows with a tutorial link. Bars compare each domain to the largest.</p></div>
+<div class="dgrid">{cards}</div></section>
+<section class="l-paths" id="paths"><div class="hd"><div><span class="eyebrow">Learning paths</span><h2>Know the role? Follow the order.</h2></div>
+<p>Each path takes you from a first win to a portfolio piece, in eight steps or fewer.</p></div>
+<div class="pcols"><div class="feat"><div class="r"><h3>{esc(feat['title'])}</h3><span>{len(feat['rows'])} steps</span></div><ol>{steps}</ol>
+<p>Key technologies: {esc(strip_md(feat['note']))}</p></div><div class="lrows">{rows}</div></div></section>
+<section class="l-health"><div class="txt"><span class="eyebrow">Link health</span><h2>We count the broken ones too.</h2>
+<p>Every link in the library is checked by script. Nothing is hidden or quietly removed, and the full list of dead links is public so you can help fix them.</p></div>
+<div class="hcard"><div class="r"><span class="hp">{chk}<b>Link health: {au['broken']} broken</b></span><span class="dt">Audited {esc(au['date'])}</span></div>
+<div class="stats"><div><b>{au['ok']}</b><span>OK</span></div><div><b class="ind">{au['redirected']}</b><span>Redirected</span></div><div><b>{au['broken']}</b><span>Broken</span></div><div><b>{au['unique']}</b><span>Unique URLs</span></div></div>
+<div class="hbar" role="img" aria-label="{au['ok']} OK, {au['redirected']} redirected, {au['blocked']} blocked and unverified, {au['broken']} broken">{bar}</div>
+<div class="ft"><span>403 and 406 are often bot blocking. Check them in a browser first.</span><a class="btn btn-dark" href="{GH}/blob/main/library/LINK-AUDIT.md">Read LINK-AUDIT.md {ARROW}</a></div></div></section>
+<section class="cta"><div class="cta-l"><div class="cta-art" role="img" aria-label="The Foreman reading on a stack of books"></div><div><h2>The market moves. The proof stays.</h2><p>MIT licensed. Built in public, and pull requests are welcome.</p></div></div>
+<a class="btn btn-xl" href="{root}{chapters[0].out}">Start chapter 00 {ARROW}</a></section></main>""" + footer(page.out)
+    write(page.out, out)
+
+
+# ---------------------------------------------------------------- 404
+def build_404(chapters):
+    b = SITE_BASE
+    out = head("404.html", "Page not found", "That page went missing.", root=b, noindex=True) + header("404.html", "", chapters, root=b)
+    out += f"""<main id="main" class="nf"><div class="txt"><span class="chip">Error 404</span>
+<h1>Page not<br><span>found.</span></h1>
+<p>Foreman checked every drawer and this page is not in any of them. It may have moved, or the link may be old. Nothing is broken on your side.</p>
+<div class="cta-row"><a class="btn btn-primary btn-md" href="{b}index.html">Back to home {ARROW}</a><a class="btn btn-outline btn-md" href="{b}{chapters[0].out}">Start chapter 00</a></div>
+<small>Found a dead link? <a href="{GH}/issues">Tell us on GitHub</a> and we will fix it.</small></div>
+<div class="art" role="img" aria-label="The Foreman looking stuck" style="background-image:url({b}assets/foreman/stuck.png)"></div></main>""" + footer("404.html", root=b)
+    write("404.html", out)
 
 
 def build_home(chapters, briefs, ctx):
@@ -590,42 +1047,6 @@ def build_home(chapters, briefs, ctx):
     write("index.html", out)
 
 
-def build_404(chapters):
-    b = SITE_BASE
-    out = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | {SITE_NAME}</title><meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href="{b}assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{b}static/style.css"></head>
-<body><header class="site-header"><a class="brand" href="{b}">{LOGO_SVG.format(s=32)}<span>{SITE_NAME}</span></a>
-<nav class="nav" aria-label="Main"><a href="{b}guide/index.html">The Guide</a><a href="{b}projects/index.html">Projects</a><a href="{b}library/index.html">Library</a></nav><span></span></header>
-<main class="notfound"><img src="{b}assets/foreman/stuck.png" alt="The Foreman looking stuck"><h1>That page went missing.</h1>
-<p>The link may be old, or the page moved. Start from the top.</p><a class="btn btn-primary" href="{b}">Back to the home page</a></main></body></html>"""
-    write("404.html", out)
-
-
-def build_stub(page, chapters):
-    """Placeholder for pages whose Paper design is not done yet (projects, briefs, library)."""
-    root = root_of(page.out)
-    active = page.out.split("/")[0]
-    title = page.title or "Coming soon"
-    out = head(page.out, title, DESC) + header(page.out, active, chapters)
-    out += ('<main id="main" class="notfound"><h1>%s</h1><p>This page is being designed and will be built soon.</p>'
-            '<a class="btn btn-primary" href="%sindex.html">Back to the home page</a><a href="%s/blob/main/%s">Read it on GitHub</a></main>'
-            % (esc(title), root, GH, page.src) ) + footer(page.out)
-    write(page.out, out)
-
-
-def build_stub_404():
-    b = SITE_BASE
-    write("404.html", ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>Page not found | %s</title><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="%sassets/logo.svg">'
-        '<link rel="stylesheet" href="%sstatic/style.css"></head><body><main class="notfound"><h1>Page not found</h1>'
-        '<a class="btn btn-primary" href="%s">Back to the home page</a></main></body></html>') % (SITE_NAME, b, b, b))
-
-
 def write(out_path, content):
     p = OUT / out_path
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -639,39 +1060,55 @@ def main():
         shutil.rmtree(child) if child.is_dir() else child.unlink()
     pages = gather()
     src2out = {p.src: p.out for p in pages}
-    ctx = {"src2out": src2out}
+    ctx = CTX
+    ctx["src2out"] = src2out
+    ctx["audit"] = parse_audit()
     for p in pages:
         if p.kind != "projects-index":
             render(p, src2out)
     chapters = sorted([p for p in pages if p.kind == "chapter"], key=lambda p: p.out)
     briefs = sorted([p for p in pages if p.kind == "brief"], key=lambda p: p.out)
-    libs = sorted([p for p in pages if p.kind == "library"], key=lambda p: (p.src != "library/learning-paths.md", p.title.lower()))
+    libpages = [p for p in pages if p.kind in ("library", "library-index")]
+    ctx["lib"] = {p.src: parse_library(p) for p in libpages if p.kind == "library"}
+    readme = read(ROOT / "library" / "README.md")
+    order = re.findall(r"\]\(([a-z0-9-]+\.md)\)", readme)
+    domains = []
+    for f in order:
+        p = next((x for x in libpages if x.src == "library/" + f and x.kind == "library"), None)
+        if p and not f.startswith(("learning-paths", "LINK")):
+            domains.append(dict(title=p.title, out=p.out, count=ctx["lib"][p.src]["count"], src=p.src))
+    ctx["readme"] = {}
+    for mm in re.finditer(r"^\|\s*(\d\d)\s*\|\s*\[([^\]]+)\]\([^)]*\)\s*\|\s*L\d\s*\|\s*([^|]+?)\s*\|", read(ROOT / "projects" / "README.md"), re.M):
+        ctx["readme"][mm.group(1)] = (mm.group(2), mm.group(3))
     for b in briefs:
         brief_info(b)
+    tpl = next((p for p in pages if p.kind == "template"), None)
+    if tpl:
+        brief_info(tpl)
     for p in pages:
         if p.kind == "chapter":
             build_chapter(p, chapters, ctx)
         elif p.kind == "guide-index":
             build_guide_index(p, chapters)
-        elif not FULL:
-            build_stub(p, chapters)
         elif p.kind == "brief":
             build_brief(p, briefs, chapters)
         elif p.kind == "template":
-            build_simple(p, chapters, "projects", "", "Template")
-        elif p.kind in ("library", "library-index"):
-            build_simple(p, chapters, "library", sidebar_library(p, libs), "Library" if p.kind == "library-index" else "Library domain")
+            build_brief(p, briefs, chapters, template=True)
+        elif p.kind == "library":
+            if p.src.endswith("LINK-AUDIT.md"):
+                continue
+            build_library_page(p, chapters, domains)
+        elif p.kind == "library-index":
+            build_library_index(p, chapters, domains)
     pi = next(p for p in pages if p.kind == "projects-index")
-    if FULL:
-        build_projects_index(pi, briefs, chapters, ctx)
-    else:
-        build_stub(pi, chapters)
+    build_projects_index(pi, briefs, chapters)
     build_home(chapters, briefs, ctx)
-    build_404(chapters) if FULL else build_stub_404()
+    build_404(chapters)
     shutil.copytree(HERE / "static", OUT / "static")
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").write_text("")
-    print("built %d pages into %s" % (len(pages) + 2, OUT))
+    total = sum(d["count"] for d in domains)
+    print("built pages into %s; library entries %d (LINK-AUDIT says %d); briefs %d" % (OUT, total, ctx["audit"]["entries"], len(briefs)))
 
 
 if __name__ == "__main__":
