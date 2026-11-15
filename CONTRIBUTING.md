@@ -1,10 +1,10 @@
-# 🤝 Contributing to Project-Based Learning
+# Contributing to Proof of Work
 
-Thank you for your interest in contributing! This repository exists because of people like you who share great learning resources. Together, we can make this the best project-based learning hub on the internet.
+Thank you for your interest in contributing! This repository exists because of people like you who share great learning resources. Proof of Work is a guide (`guide/`), a set of project briefs (`projects/`) and a curated tutorial library (`library/`).
 
 ---
 
-## 📋 Before You Contribute
+## Before You Contribute
 
 - [ ] The tutorial(s) you want to add **do not already exist** in the repository.
 - [ ] Your tutorial is **freely accessible** (no paywalls for core content).
@@ -14,20 +14,20 @@ Thank you for your interest in contributing! This repository exists because of p
 
 ---
 
-## 🏗️ How to Add a Project
+## How to Add a Project
 
 ### 1. Fork & Branch
 
 ```bash
 # Fork the repo on GitHub, then:
-git clone https://github.com/YOUR_USERNAME/project-based-learning.git
-cd project-based-learning
+git clone https://github.com/YOUR_USERNAME/proof-of-work.git
+cd proof-of-work
 git checkout -b add/project-name-domain
 ```
 
 ### 2. Pick the Right Section
 
-Browse the README to find the most appropriate domain. If no domain fits, propose a new one in your pull request.
+Browse `library/README.md` and open the domain file that fits best, for example `library/cybersecurity.md`. If no domain fits, propose a new file in your pull request.
 
 ### 3. Add Your Project
 
@@ -53,17 +53,23 @@ For multi-part series:
 
 ### 4. Update the Table of Contents (if needed)
 
-If you're adding a new domain, add it to the main Table of Contents and create a new subsection.
+If you're adding a new domain, create a new file in `library/` and add it to `library/README.md`.
 
-### 5. Commit & Push
+### 5. Check your links
 
 ```bash
-git add README.md
+python scripts/check_links.py
+```
+
+### 6. Commit & Push
+
+```bash
+git add library/
 git commit -m "Add: [Project Name] to [Domain] section"
 git push origin add/project-name-domain
 ```
 
-### 6. Open a Pull Request
+### 7. Open a Pull Request
 
 - Use a **descriptive title**: `Add: Build a Rust WebAssembly Game to Game Dev section`
 - Include a brief description of what the tutorial teaches.
@@ -71,9 +77,9 @@ git push origin add/project-name-domain
 
 ---
 
-## 🎯 What We're Looking For
+## What We're Looking For
 
-### ✅ Great Additions
+### Great Additions
 
 - Tutorials that teach by **building real, functional software**
 - **Modern technologies** (AI agents, LLMs, Web3, Rust, Zig, etc.)
@@ -82,7 +88,7 @@ git push origin add/project-name-domain
 - Projects that result in a **portfolio-worthy deliverable**
 - Free and open-access resources
 
-### ❌ What We Avoid
+### What We Avoid
 
 - Pure theory without hands-on building
 - Links to paid courses or gated content
@@ -92,18 +98,19 @@ git push origin add/project-name-domain
 
 ---
 
-## 🔧 Improving Existing Content
+## Improving Existing Content
 
 You don't have to add new links to contribute! We also appreciate:
 
 - **Fixing broken links** - The web changes; help us keep up.
 - **Updating difficulty ratings** - If you think a project is misclassified, let us know.
 - **Improving descriptions** - Clearer descriptions help learners choose.
+- **Guide and project briefs** - Corrections and sharper advice in `guide/` and `projects/`.
 - **Reorganizing** - If a section is getting unwieldy, suggest a better structure.
 
 ---
 
-## 💬 Code of Conduct
+## Code of Conduct
 
 This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
@@ -111,11 +118,11 @@ This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participatin
 
 ---
 
-## ❓ Questions?
+## Questions?
 
 If you're unsure about anything, feel free to:
 
 - Open an issue with the `question` label
 - Start a discussion in the repository's Discussions tab
 
-**Thank you for helping learners around the world build amazing things!** 🚀
+**Thank you for helping learners around the world build amazing things!**

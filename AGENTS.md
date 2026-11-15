@@ -1,82 +1,79 @@
-# Agent Guidelines for Project-Based Learning
+# Agent Guidelines for Proof of Work
 
 ## Project Overview
 
-This repository is a curated encyclopedia of project-based tutorials spanning 20+ technology domains. It is designed to help learners build real applications from scratch rather than studying concepts in isolation.
+Proof of Work is an end-to-end guide to surviving the engineering job market in the AI era through project-based learning. The loop is learn, ship, prove. The repo slug is `proof-of-work` (formerly `project-based-learning`).
 
 ## Repository Structure
 
 ```
 .
-├── README.md                    # Main content — 20+ domains, learning paths, 500+ projects
-├── LICENSE.md                   # MIT License
-├── CONTRIBUTING.md              # Contribution guidelines and format specs
-├── CODE_OF_CONDUCT.md           # Community standards
-├── SECURITY.md                  # Vulnerability reporting policy
+├── README.md                    # Landing page: pitch, loop, table of contents
+├── guide/                       # Parts 00 to 07 of the guide
+│   ├── 00-read-the-market.md
+│   ├── 01-pick-your-lane.md
+│   ├── 02-work-with-agents.md
+│   ├── 03-project-ladder.md
+│   ├── 04-ship-it.md
+│   ├── 05-show-the-proof.md
+│   ├── 06-get-hired.md
+│   └── 07-stay-afloat.md
+├── projects/                    # Worked project briefs
+├── library/                     # Part 08: curated tutorial links
+│   ├── README.md                # Index of domains with counts
+│   ├── <domain>.md              # One file per domain
+│   ├── learning-paths.md        # Role-based project sequences
+│   └── LINK-AUDIT.md            # Report from scripts/check_links.py
+├── scripts/
+│   └── check_links.py           # Stdlib link checker for library/*.md
+├── LICENSE.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── ROADMAP.md
 ├── AGENTS.md                    # This file
-├── .gitignore                   # Ignore patterns
 └── .github/
     ├── PULL_REQUEST_TEMPLATE.md
-    ├── stale.yml                # Stale issue bot config
+    ├── stale.yml
     ├── ISSUE_TEMPLATE/
-    │   ├── Bug_report.md
-    │   ├── Feature_request.md
-    │   └── new_domain.md
     └── workflows/
-        ├── links.yml            # Weekly link checking
-        └── welcome.yml          # First-time contributor greetings
+        ├── links.yml            # Weekly link checking of library/
+        └── welcome.yml
 ```
 
 ## Content Conventions
 
-### README Format
+### Library tables
 
-All projects are listed in Markdown tables with these columns:
+Tutorials live in `library/<domain>.md` as Markdown tables. Most use:
 
 ```markdown
 | Difficulty | Project | What You'll Learn | Stack |
 ```
 
-- **Difficulty:** 🟢 Beginner | 🟡 Intermediate | 🔴 Advanced
-- **Project:** `[Name](url)` — must link directly to the tutorial
-- **What You'll Learn:** One-line description of skills/knowledge gained
-- **Stack:** Primary languages, frameworks, or tools
+- Difficulty: 🟢 Beginner | 🟡 Intermediate | 🔴 Advanced
+- Project: `[Name](url)`, linking directly to the tutorial
+- Keep each domain's existing table shape (build-your-own-x and cs-fundamentals use their own columns)
 
-### Domains
+### Guide and projects
 
-Content is organized by domain, not just programming language. Current domains:
-- Programming Languages
-- AI / Machine Learning
-- Web Development
-- Mobile Development
-- DevOps / Cloud / SRE
-- Cybersecurity
-- Blockchain / Web3
-- Data Science / Analytics
-- Game Development
-- AR / VR / Spatial Computing
-- IoT / Embedded / Robotics
-- Database Systems
-- Networking / Systems
-- System Design / Architecture
-- Quality Assurance / Testing
-- UI/UX Design
-- Technical Writing
-- Competitive Programming
+- Guide chapters keep the exact file names listed above, because README links to them.
+- No en or em dashes in copy. Use commas, colons or full stops.
+- No emojis in headings.
 
 ## Automation
 
-- **Link Checker:** Runs weekly via GitHub Actions (`lychee`). Creates issues for broken links.
-- **Welcome Bot:** Greets first-time issue openers and PR authors.
-- **Stale Bot:** Marks issues as stale after 60 days of inactivity.
+- Link checker: `.github/workflows/links.yml` runs weekly with lychee on `library/`.
+- Local audit: `python scripts/check_links.py --json out.json` checks every URL in `library/*.md`; summarise the result in `library/LINK-AUDIT.md`.
+- Welcome bot and stale bot as before.
 
 ## When Modifying This Repository
 
-1. Preserve the table format in README.md
-2. Ensure links are accessible (no paywalls for core content)
-3. Update the Table of Contents if adding a new domain
-4. Run a markdown linter if available
-5. Update AGENTS.md if the structure or conventions change
+1. Keep library tables intact and in the right domain file.
+2. Add a new domain as a new file in `library/` and list it in `library/README.md`.
+3. Re-run the link audit after large library changes and refresh `library/LINK-AUDIT.md`.
+4. Update README.md counts if the project count changes.
+5. Update this file if the structure changes.
 
 ## Contact
 
