@@ -72,6 +72,6 @@ Each chapter opens with a "What you'll leave with" checklist and closes with a "
 
 ## Sources and honesty
 
-Where a number would help and we do not have a reliable source, the text says `[stat needed: ...]`. If you can supply a citable source, open a pull request. Market claims in [chapter 00](00-read-the-market.md) are cited with dates.
+Where a number would help and we do not have a reliable source, the text avoids the number rather than guessing. If you can supply a citable source, open a pull request. Market claims in [chapter 00](00-read-the-market.md) are cited with dates, and its Sources section lists every document used.
 
 Start with [Read the market](00-read-the-market.md).

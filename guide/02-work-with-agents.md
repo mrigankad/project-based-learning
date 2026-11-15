@@ -66,7 +66,7 @@ Practical rules:
 
 - Write the test first, watch it fail, then ask the agent to make it pass. Agents will happily write tests that mirror their own bugs, so write the important ones yourself.
 - Keep a **golden set** of 20 to 50 cases from real or realistic scenarios. Include nasty ones.
-- Track at least three numbers per eval run: pass rate, cost per run, latency. [stat needed: typical eval set sizes used by production LLM teams]
+- Track at least three numbers per eval run: pass rate, cost per run, latency. Start with a small set of cases you can read by hand, then grow it as you find failures.
 - Use a model as a judge only with a rubric and spot-check its grades by hand.
 
 Project [05 Support agent with evals](../projects/05-support-agent-with-evals.md) puts this into practice.

@@ -13,9 +13,9 @@ Nobody knows exactly how AI will reshape engineering work, and anyone selling ce
 
 Here is what the better sources say, with dates so you can judge freshness.
 
-- **Entry-level hiring has weakened.** A Stanford study using ADP payroll data found employment for early-career workers fell most in AI-exposed occupations such as software development. It was reported in August 2025 ([summary at tech.co](https://tech.co/news/entry-level-roles-at-risk-due-to-ai-study)). Read the original paper, not just coverage, before quoting it.
-- **The causes are mixed.** LinkedIn's Economic Graph report on US software engineer talent (February 2026) is cautious. It says it is unclear whether AI, or the anticipation of AI, is inhibiting a recovery in entry-level software hiring, and it finds that interest rates explain much of the variation in software hiring over the past decade. [LinkedIn report (PDF)](https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf).
-- **Employers are changing what they ask for.** An IZA discussion paper using vacancy data examines how entry-level software job requirements shifted after ChatGPT launched. [IZA DP 18723](https://www.iza.org/en/publications/dp/18723).
+- **Entry-level hiring has weakened in AI-exposed jobs.** Brynjolfsson, Chandar and Chen used ADP payroll data covering millions of US workers. The August 2025 version reported a 13% relative employment decline for workers aged 22 to 25 in the most AI-exposed occupations, such as software development and customer support. The paper, revised in August 2026 with data through June 2026, now reports that employment of 22 to 25 year olds in AI-exposed occupations is 19% below where it would be had it kept pace with less-exposed peers, with no comparable gap for experienced workers. The authors call these early descriptive indicators, not causal estimates, and find no evidence of widespread economy-wide job displacement ([Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence, Stanford Digital Economy Lab, revised August 2026](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)). Press coverage such as [tech.co, 26 August 2025](https://tech.co/news/entry-level-roles-at-risk-due-to-ai-study) reported the original 13% figure.
+- **The causes are mixed.** LinkedIn's Economic Graph report on US software engineer talent (February 2026) says the slowdown looks driven mainly by macroeconomic forces, and that changes in real interest rates account for most of the variation in software engineer hiring over the past decade. It also says it remains unclear whether AI or the anticipation of AI is inhibiting a recovery in entry-level software hiring, and that the lack of a rebound at the end of 2025 is not enough to conclude AI is the cause. [LinkedIn Economic Graph, U.S. Software Engineer Talent Landscape, February 2026 (PDF)](https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf). The Stanford authors report that their gap persists when controlling for interest-rate exposure, so the two sources differ in emphasis.
+- **Employers are raising the bar for juniors.** Westby, Modestino and Cheng use US online vacancy data from Lightcast and report a 14 to 15% relative decline in junior versus senior software developer vacancies after ChatGPT's release, and higher experience requirements within the same job titles ([IZA Discussion Paper 18723, June 2026](https://www.iza.org/en/publications/dp/18723)).
 
 Many other 2026 articles quote dramatic numbers, such as "hiring collapsed by two thirds." Those mostly trace back to blogs and aggregators that contradict one another. Treat them as unverified until you see a primary source.
 
@@ -24,9 +24,9 @@ Many other 2026 articles quote dramatic numbers, such as "hiring collapsed by tw
 ## What seems to be true across sources
 
 1. **The bar for "can write code" went down; the bar for "can be trusted with code" went up.** Producing a first draft is cheap. Verifying, integrating, operating and explaining it is where hiring decisions get made.
-2. **Employers want proof of finished work.** A deployed project with tests and a write-up carries more weight when a resume alone is easy to inflate. [stat needed: share of hiring managers who say portfolios or work samples influence decisions, 2025 to 2026]
+2. **Employers want proof of finished work.** A deployed project with tests and a write-up carries more weight when a resume alone is easy to inflate. We could not find a rigorous recent survey measuring how much portfolios sway software hiring, so treat this as a judgment drawn from the sources above, not a measured fact.
 3. **Junior roles are scarcer, but not gone.** Some large employers have said they are expanding early-career hiring while others cut. Expect a wide spread between companies.
-4. **AI-related work is a growing category, yet crowded at the surface.** Plenty of people can call an LLM API. Fewer can evaluate, monitor and secure what they build. [stat needed: growth in AI engineer postings, with source and date]
+4. **AI-related work is a growing category, yet crowded at the surface.** Plenty of people can call an LLM API. Fewer can evaluate, monitor and secure what they build. LinkedIn reports that AI Engineers made up a share of software engineering and adjacent hires in 2025 that is 14 times higher than in 2019 and 10 times higher than in 2022, though still a small slice of total hires ([LinkedIn Economic Graph, February 2026](https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf)).
 
 > **Foreman's note:** When two good sources disagree, write down the disagreement instead of picking a winner. "Unclear" is a legitimate finding, and it tells you to hedge.
 
@@ -71,6 +71,15 @@ Spend 90 minutes on this exercise.
 5. Save it as `market-note.md` in a new public repo called `proof-of-work`. You will reuse this repo.
 
 > **Foreman's note:** Date the note. In six months, compare it to a fresh sample. Seeing the market move teaches more than any article.
+
+## Sources
+
+Checked against the primary documents on 15 November 2026.
+
+- Brynjolfsson, E., Chandar, B. and Chen, R. [Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/). Stanford Digital Economy Lab. Original August 2025, revised August 2026 ([PDF](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)).
+- LinkedIn Economic Graph. [U.S. Software Engineer Talent Landscape](https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf). February 2026.
+- Westby, S., Modestino, A. S. and Cheng, P. [Generative AI and the Redefinition of Entry-Level Software Work](https://www.iza.org/en/publications/dp/18723). IZA Discussion Paper 18723. June 2026.
+- Mousicos, N. [Study: Entry-Level Employment Has Dropped By 13% Due to AI](https://tech.co/news/entry-level-roles-at-risk-due-to-ai-study). tech.co, 26 August 2025. Secondary coverage of the original Stanford paper.
 
 ---
 

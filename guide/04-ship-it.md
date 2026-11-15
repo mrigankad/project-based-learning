@@ -53,7 +53,7 @@ You do not need a complex cloud setup for most briefs.
 | Embedded | A short video of it running, plus the wiring diagram |
 | Data or ML | A hosted notebook or static report, plus a reproducible pipeline command |
 
-Free tiers change often. Check current limits before you rely on one. [stat needed: current free tier limits for common hosting platforms, with date checked]
+Free tiers change often. Check current limits before you rely on one. As checked on 15 November 2026, Vercel's Hobby plan includes 100 GB of fast data transfer, 1,000,000 function invocations and up to 100 deployments per day ([Vercel Hobby plan docs](https://vercel.com/docs/plans/hobby), updated 12 November 2026). Cloudflare Pages' Free plan allows 500 builds per month, 20,000 files per site and 100 projects per account ([Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/), checked 15 November 2026). Read each provider's terms on commercial use before putting a paid product on a free plan.
 
 > **Watch out:** An app that calls a paid model API and is open to the world can be abused. Add a hard monthly spending cap at the provider, per-user rate limits, and keys stored as environment secrets. Never ship a key to the browser.
 

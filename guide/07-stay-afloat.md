@@ -18,7 +18,7 @@ First, this is not a verdict on you. Layoffs in tech in recent years have often 
 - [ ] **Read the severance and release agreement carefully.** Do not sign the same day. Note any deadline, and ask in writing whether the amount or terms are negotiable. Consider a short consult with an employment lawyer, since many offer a first meeting at low cost or free.
 - [ ] **Find out your last day and last paycheck date.** Ask about accrued vacation payout.
 - [ ] **Check benefits end dates:** health insurance, dental, vision, life, stock vesting, employee share plans.
-- [ ] **Understand your health coverage options.** In the US that may include COBRA and marketplace plans, with enrolment windows. Elsewhere, check your national system. [stat needed: typical monthly cost of individual health coverage in the US, with source and date]
+- [ ] **Understand your health coverage options.** In the US that may include COBRA and marketplace plans, with enrolment windows. Elsewhere, check your national system. KFF reports a national average benchmark (second-lowest-cost silver) premium of $625 per month in 2026 for a 40 year old, before subsidies, up from $497 in 2025 ([KFF marketplace benchmark premiums](https://www.kff.org/affordable-care-act/state-indicator/marketplace-average-benchmark-premiums/), checked 15 November 2026).
 - [ ] **Apply for unemployment benefits right away**, where available. Delay can cost money.
 - [ ] **Copy what you are allowed to keep:** your own performance reviews, kudos messages, public work, contact details of colleagues, and non-confidential portfolio items. Do not take confidential data or code.
 - [ ] **Ask for references and a LinkedIn recommendation** from two or three people while you are fresh in their minds.

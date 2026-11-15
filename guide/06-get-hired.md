@@ -11,7 +11,7 @@
 
 Hiring is a funnel with unfavourable odds at every step. You cannot control the odds, but you can control volume, quality and learning speed. Track every application in a spreadsheet: company, role, date, source, contact, stage, next step. Review it weekly and ask which stage loses you the most candidates.
 
-> **Foreman's note:** Referrals and direct messages usually outperform cold applications, but a steady drip of both beats either alone. [stat needed: share of hires from referrals versus job boards, with source and date]
+> **Foreman's note:** Referrals and direct messages usually outperform cold applications, but a steady drip of both beats either alone. Ashby's analysis of nearly 250,000 hires on its platform from January 2021 to June 2025 found referrals were about 18% of hires ([Ashby inbound report, 17 October 2025](https://www.ashbyhq.com/talent-trends-report/reports/inbound)), while an earlier Ashby analysis of 38 million applications from 2021 to 2024 found referrals were about 1% of applications ([Ashby referrals report](https://www.ashbyhq.com/talent-trends-report/reports/referrals)). These are two different samples of one vendor's customers, so read the pairing as directional.
 
 ## Resume
 
@@ -93,7 +93,7 @@ Within an hour, write down every question you were asked and how you did. Patter
 
 Negotiating is expected, and polite. Preparation matters more than boldness.
 
-1. **Research the range.** Use posted ranges, public salary data and peers. [stat needed: current salary ranges for your lane, level and region, with source and date]
+1. **Research the range.** Use posted ranges, public salary data and peers. For a US anchor, the Bureau of Labor Statistics reports a median annual wage of $135,980 for software developers in May 2025, across all experience levels, so entry-level offers will sit below it ([BLS Occupational Outlook Handbook](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm), page updated 27 August 2026). For other lanes and regions, rely on posted ranges.
 2. **Know your walk-away number** and your runway (see [chapter 07](07-stay-afloat.md)). Without a runway, your leverage is smaller. Plan for that.
 3. **Let them name a number first** where you can. If you must answer, give a range with your target near the bottom of it.
 4. **Negotiate the whole package:** base, equity, bonus, start date, remote policy, learning budget, title and level. Level affects every future raise.

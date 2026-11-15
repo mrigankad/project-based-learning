@@ -63,7 +63,7 @@ Keep it to one page. Hiring managers rarely read more.
 
 Skip skill bars, stock photos and a list of fifty logos. Use a simple static site. Project [02 Portfolio and proof page](../projects/02-portfolio-proof-page.md) builds one.
 
-Many candidates use a personal domain. It costs little and signals seriousness. [stat needed: typical yearly cost of a domain name]
+Many candidates use a personal domain. It costs little and signals seriousness. Some registrars, such as [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (checked 15 November 2026), say they charge no markup over registry and ICANN fees, so compare current prices for the extension you want.
 
 ## Write-ups
 

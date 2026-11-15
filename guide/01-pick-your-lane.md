@@ -24,7 +24,7 @@ A lane is not a cage. You will touch neighbouring areas in every project. It dec
 
 Each card gives demand signals to look for, a core stack, and a 90-day sequence. Briefs are in [projects/](../projects/README.md).
 
-> **Watch out:** Demand signals here are things to verify in your own sample, not facts about your city. Where a number would help: [stat needed: relative posting volume by lane, with source and date].
+> **Watch out:** Demand signals here are things to verify in your own sample, not facts about your city. Posting volume by lane shifts quickly and varies by region, so count it yourself with the exercise in chapter 00.
 
 ---
 
