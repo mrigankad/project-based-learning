@@ -20,13 +20,13 @@ This document outlines the planned evolution of the Proof of Work repository. It
 - [ ] Write and edit guide chapters 00 to 07
 - [ ] Publish worked project briefs under `projects/`
 - [ ] Fix or replace the broken links listed in `library/LINK-AUDIT.md`
-- [ ] **Quantum Computing** — Qiskit, quantum algorithms, quantum cryptography
-- [ ] **Bioinformatics** — Sequence analysis, genomics pipelines, AlphaFold
-- [ ] **Edge AI / TinyML** — TensorFlow Lite Micro, Coral, on-device inference
-- [ ] **Green Software / Sustainable Tech** — Carbon-aware computing, energy-efficient algorithms
-- [ ] **Human-Computer Interaction (HCI)** — Eye tracking, gesture recognition, BCI
-- [ ] **Low-Code / No-Code Deep Dives** — Platform internals, extensibility
-- [ ] **Spatial Computing (Vision Pro)** — visionOS, hand tracking, room mapping
+- [ ] **Quantum Computing**: Qiskit, quantum algorithms, quantum cryptography
+- [ ] **Bioinformatics**: Sequence analysis, genomics pipelines, AlphaFold
+- [ ] **Edge AI / TinyML**: TensorFlow Lite Micro, Coral, on-device inference
+- [ ] **Green Software / Sustainable Tech**: Carbon-aware computing, energy-efficient algorithms
+- [ ] **Human-Computer Interaction (HCI)**: Eye tracking, gesture recognition, BCI
+- [ ] **Low-Code / No-Code Deep Dives**: Platform internals, extensibility
+- [ ] **Spatial Computing (Vision Pro)**: visionOS, hand tracking, room mapping
 
 ## Phase 3: Community & Scale
 
@@ -40,12 +40,12 @@ This document outlines the planned evolution of the Proof of Work repository. It
 
 ## Phase 4: Emerging Tech (2026+)
 
-- [ ] **Neuromorphic Computing** — Spiking neural networks, Loihi
-- [ ] **Federated Learning** — Privacy-preserving ML across devices
-- [ ] **Post-Quantum Cryptography** — Lattice-based encryption, NIST standards
-- [ ] **Autonomous Systems** — Self-driving simulation, drone swarms
-- [ ] **Synthetic Data Generation** — GANs for training data, differential privacy
-- [ ] **AI Alignment & Safety** — RLHF, constitutional AI, interpretability
+- [ ] **Neuromorphic Computing**: Spiking neural networks, Loihi
+- [ ] **Federated Learning**: Privacy-preserving ML across devices
+- [ ] **Post-Quantum Cryptography**: Lattice-based encryption, NIST standards
+- [ ] **Autonomous Systems**: Self-driving simulation, drone swarms
+- [ ] **Synthetic Data Generation**: GANs for training data, differential privacy
+- [ ] **AI Alignment & Safety**: RLHF, constitutional AI, interpretability
 
 ## Infrastructure
 
@@ -61,7 +61,7 @@ This document outlines the planned evolution of the Proof of Work repository. It
 
 1. **Vote** on existing items by adding a 👍 reaction
 2. **Propose** new domains via the `New Domain / Section Proposal` issue template
-3. **Contribute** directly — the fastest way to see something added is to open a PR
+3. **Contribute** directly: the fastest way to see something added is to open a PR
 
 ## Last Updated
 
